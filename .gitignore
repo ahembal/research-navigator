@@ -225,3 +225,7 @@ __marimo__/
 # IDEs
 .idea/
 .vscode/
+
+# Demo state: owner keys and proposals. Never commit.
+hackathon-state/
+hackathon-state.log

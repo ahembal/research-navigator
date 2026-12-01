@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research Navigator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column of four live panels (consortium, structure, funding, audit trail), each a card fed by a service call. */
+:root {
+  --bg: #f4f7f7; --surface: #ffffff; --ink: #10292a; --muted: #557070; --line: #d5e1e0;
+  --accent: #0b6f6a; --accent-soft: #e0f0ee;
+  --ok: #1d7a3e; --ok-soft: #e3f4e8; --warn: #9a5b00; --warn-soft: #fdf0d8; --gap: #a3236b; --gap-soft: #fbe6f1;
+  --display: "Space Grotesk", "Arial", sans-serif; --body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1718; --surface: #132324; --ink: #e2efee; --muted: #8fb0ae; --line: #24403f;
+  --accent: #4fc2b9; --accent-soft: #163634;
+  --ok: #5fd08a; --ok-soft: #133222; --warn: #f0b552; --warn-soft: #33270f; --gap: #f07ab8; --gap-soft: #3a1729; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c1718; --surface: #132324; --ink: #e2efee; --muted: #8fb0ae; --line: #24403f;
+  --accent: #4fc2b9; --accent-soft: #163634;
+  --ok: #5fd08a; --ok-soft: #133222; --warn: #f0b552; --warn-soft: #33270f; --gap: #f07ab8; --gap-soft: #3a1729; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body) }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px }
+header { display: grid; gap: 6px }
+h1 { font: 700 clamp(28px, 4vw, 40px)/1.1 var(--display); margin: 0; text-wrap: balance }
+h2 { font: 700 20px/1.2 var(--display); margin: 0 }
+.quote { margin: 0; color: var(--accent); font-weight: 600 }
+.note { margin: 0; color: var(--muted); font-size: 13px }
+.loop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 500 13px var(--mono); color: var(--muted) }
+.loop span { padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface) }
+.loop span.on { border-color: var(--accent); color: var(--accent) }
+section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 12px; min-width: 0 }
+.head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between }
+.eyebrow { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0 }
+.card h3 { margin: 0; font: 600 15px/1.3 var(--body) }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; font-size: 13px }
+.kv dt { color: var(--muted) } .kv dd { margin: 0; overflow-wrap: anywhere }
+.pill { display: inline-block; font: 500 12px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap }
+.pill.ok { background: var(--ok-soft); color: var(--ok) } .pill.warn { background: var(--warn-soft); color: var(--warn) }
+.pill.gap { background: var(--gap-soft); color: var(--gap) } .pill.acc { background: var(--accent-soft); color: var(--accent) }
+.pill.mute { background: var(--bg); color: var(--muted); border: 1px solid var(--line) }
+.src { font-size: 12px; color: var(--muted); overflow-wrap: anywhere } .src a { color: var(--muted) }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+input, select, button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px }
+input { flex: 1 1 220px; min-width: 0 }
+button { cursor: pointer } button:hover { border-color: var(--accent) }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600 }
+button.chip { padding: 3px 10px; border-radius: 999px; font-size: 13px }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.gapbox { border: 1px dashed var(--gap); background: var(--gap-soft); border-radius: 8px; padding: 12px; display: grid; gap: 4px }
+.gapbox strong { color: var(--gap) }
+.newer { border-left: 3px solid var(--ok); background: var(--ok-soft); padding: 8px 10px; border-radius: 0 6px 6px 0; font-size: 13px }
+.old { text-decoration: line-through; color: var(--muted) }
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.scroll { overflow-x: auto }
+.tabnum { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12px }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px }
+.err { color: var(--gap); font-size: 13px }
+.live { display: inline-flex; gap: 6px; align-items: center; font: 500 12px var(--mono); color: var(--muted) }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok) }
+@media (prefers-reduced-motion: no-preference) { .dot { animation: pulse 2s infinite } @keyframes pulse { 50% { opacity: .35 } } }
+.page { display: grid; gap: 22px }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px }
+.tabs a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; background: var(--surface) }
+.tabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) }
+.grid.three .panel { align-content: start; gap: 6px }
+.flowsvg { width: 100%; min-width: 640px; height: auto; display: block }
+.flowsvg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5 }
+.flowsvg .kb { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5 }
+.flowsvg .owners { fill: var(--bg); stroke: var(--line); stroke-width: 1.5 }
+.flowsvg .agent { fill: var(--accent); stroke: none }
+.flowsvg .ent { fill: var(--surface); stroke: var(--line); stroke-width: 1.5 }
+.flowsvg .ent.on { stroke: var(--accent); stroke-width: 2 }
+.flowsvg .gapent { fill: var(--gap-soft); stroke: var(--gap); stroke-width: 1.5; stroke-dasharray: 5 4 }
+.flowsvg .chip { fill: var(--accent-soft); stroke: none }
+.flowsvg .badge { fill: var(--accent) }
+.flowsvg .f-acc { fill: var(--accent) } .flowsvg .f-gap { fill: var(--gap) } .flowsvg .f-ok { fill: var(--ok) }
+.flowsvg .ln-acc { stroke: var(--accent); stroke-width: 2 }
+.flowsvg .ln-kb { stroke: var(--muted); stroke-width: 1.5 }
+.flowsvg .ln-gap { stroke: var(--gap); stroke-width: 2; stroke-dasharray: 6 5 }
+.flowsvg .ln-ok { stroke: var(--ok); stroke-width: 2.5 }
+.flowsvg text { font-family: var(--body); fill: var(--ink) }
+.flowsvg .t-h { font: 700 17px var(--display); fill: var(--ink) }
+.flowsvg .t-s { font-size: 13px; fill: var(--muted) }
+.flowsvg .t-q { font-size: 14px; font-style: italic; fill: var(--ink) }
+.flowsvg .t-l { font: 500 12px var(--mono); fill: var(--accent) }
+.flowsvg .t-lg { font: 500 12px var(--mono); fill: var(--gap) }
+.flowsvg .t-lo { font: 500 12px var(--mono); fill: var(--ok) }
+.flowsvg .t-ha { font: 700 18px var(--display); fill: var(--surface) }
+.flowsvg .t-sa { font-size: 11.5px; fill: var(--surface); opacity: .9 }
+.flowsvg .t-r { font-size: 11px; fill: var(--muted) }
+.flowsvg .t-rg { font-size: 11px; fill: var(--gap) }
+.flowsvg .t-e { font: 600 13px var(--body); fill: var(--ink) }
+.flowsvg .t-eg { font: 600 13px var(--body); fill: var(--gap) }
+.flowsvg .t-b { font: 700 12px var(--mono); fill: var(--surface) }
+.flowsvg .t-c { font-size: 12px; fill: var(--accent) }
+.code { position: relative; min-width: 0 }
+.code pre { margin: 0; padding: 12px 14px; padding-right: 72px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font: 12.5px/1.55 var(--mono); color: var(--ink) }
+.code .copy { position: absolute; top: 8px; right: 8px }
+code { font: 12.5px var(--mono); background: var(--bg); padding: 1px 5px; border-radius: 4px }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px }
+footer a { color: var(--muted) }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="head">
+      <span class="eyebrow">Research Navigator · live consortium on Hypha</span>
+      <span class="live" id="live"><span class="dot"></span>live</span>
+    </div>
+    <h1>Which technique, and where?</h1>
+    <p class="quote">A navigator doesn’t own the map. It reads it, and reports back what is missing.</p>
+    <div class="loop" aria-label="The loop"><span class="on">1 Structure</span>→<span>2 Acquire</span>→<span>3 Answer</span>→<span>4 Improve</span>↺ <span class="mute">owners approve every change</span></div>
+    <p class="note">Hackathon demo on public data only (a European imaging infrastructure’s access portal, website and funding page; EDAM-Bioimaging). Not official service information.</p>
+    <nav class="tabs" aria-label="Pages"><a href="#how" id="tab-how">How it works</a><a href="#live" id="tab-live">Live consortium</a><a href="#connect" id="tab-connect">Connect</a><a href="#owner" id="tab-owner">Owner</a></nav>
+  </header>
+
+  <main id="page-how" class="page" hidden>
+    <section class="panel" aria-labelledby="h-how">
+      <div class="head"><h2 id="h-how">One agent, one structure, many owners</h2><span class="eyebrow">the Research Navigator walks the structured knowledge base</span></div>
+      <div class="scroll">
+      <svg class="flowsvg" viewBox="0 0 1000 630" role="img" aria-labelledby="svg-t svg-d">
+        <title id="svg-t">Research Navigator workflow</title>
+        <desc id="svg-d">A researcher asks one agent. The agent walks the structured knowledge base: technology, then the Nodes that offer it, then funding. It answers with a source for every fact. When a field is missing or out of date, it sends a proposal to the owner, the hub or a Node, and the owner's approval updates the structure.</desc>
+        <defs>
+          <marker id="m-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker>
+          <marker id="m-gap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-gap"/></marker>
+          <marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ok"/></marker>
+        </defs>
+
+        <!-- Researcher -->
+        <rect x="20" y="150" width="230" height="170" rx="10" class="box"/>
+        <text x="40" y="182" class="t-h">Researcher</text>
+        <text x="40" y="202" class="t-s">academic or pharma</text>
+        <text x="40" y="236" class="t-q">“Live 3D spheroids, 48 h,</text>
+        <text x="40" y="256" class="t-q">many compounds: which</text>
+        <text x="40" y="276" class="t-q">technique, where, who pays?”</text>
+        <text x="40" y="304" class="t-s">one front door</text>
+
+        <!-- Researcher <-> Navigator -->
+        <line x1="252" y1="205" x2="326" y2="205" class="ln-acc" marker-end="url(#m-acc)"/>
+        <text x="289" y="196" class="t-l" text-anchor="middle">asks</text>
+        <line x1="328" y1="262" x2="254" y2="262" class="ln-acc" marker-end="url(#m-acc)"/>
+        <text x="289" y="282" class="t-l" text-anchor="middle">answers</text>
+
+        <!-- Navigator -->
+        <rect x="330" y="170" width="170" height="115" rx="12" class="agent"/>
+        <text x="415" y="203" class="t-ha" text-anchor="middle">Research</text>
+        <text x="415" y="225" class="t-ha" text-anchor="middle">Navigator</text>
+        <text x="415" y="248" class="t-sa" text-anchor="middle">one agent · never guesses</text>
+        <text x="415" y="266" class="t-sa" text-anchor="middle">a source for every fact</text>
+
+        <!-- Navigator <-> KB -->
+        <line x1="502" y1="215" x2="572" y2="215" class="ln-acc" marker-start="url(#m-acc)" marker-end="url(#m-acc)"/>
+        <text x="537" y="205" class="t-l" text-anchor="middle">walks</text>
+
+        <!-- Knowledge base -->
+        <rect x="575" y="20" width="405" height="400" rx="12" class="kb"/>
+        <text x="595" y="50" class="t-h">Structured knowledge base</text>
+        <text x="595" y="70" class="t-s">the shared map, kept by its owners</text>
+
+        <line x1="710" y1="170" x2="820" y2="170" class="ln-kb"/>
+        <text x="765" y="160" class="t-r" text-anchor="middle">offered at</text>
+        <line x1="880" y1="153" x2="880" y2="117" class="ln-kb"/>
+        <text x="888" y="140" class="t-r">in</text>
+        <line x1="880" y1="187" x2="880" y2="273" class="ln-kb"/>
+        <text x="872" y="234" class="t-r" text-anchor="end">pays for access at</text>
+        <line x1="650" y1="187" x2="650" y2="273" class="ln-kb"/>
+        <text x="658" y="234" class="t-r">takes</text>
+
+        <rect x="820" y="83" width="120" height="34" rx="17" class="ent"/><text x="880" y="105" class="t-e" text-anchor="middle">Country</text>
+        <rect x="590" y="153" width="120" height="34" rx="17" class="ent on"/><text x="650" y="175" class="t-e" text-anchor="middle">Technology</text>
+        <rect x="820" y="153" width="120" height="34" rx="17" class="ent on"/><text x="880" y="175" class="t-e" text-anchor="middle">Node</text>
+        <rect x="820" y="273" width="120" height="34" rx="17" class="ent on"/><text x="880" y="295" class="t-e" text-anchor="middle">Funding</text>
+        <rect x="590" y="273" width="120" height="34" rx="17" class="ent on"/><text x="650" y="295" class="t-e" text-anchor="middle">Sample type</text>
+
+        <circle cx="596" cy="153" r="11" class="badge"/><text x="596" y="157" class="t-b" text-anchor="middle">1</text>
+        <circle cx="826" cy="153" r="11" class="badge"/><text x="826" y="157" class="t-b" text-anchor="middle">2</text>
+        <circle cx="596" cy="273" r="11" class="badge"/><text x="596" y="277" class="t-b" text-anchor="middle">3</text>
+
+        <text x="595" y="352" class="t-s">① find the technique  ② which Nodes offer it</text>
+        <text x="595" y="372" class="t-s">③ what each Node confirms: sample, live, speed</text>
+        <line x1="595" y1="396" x2="625" y2="396" class="ln-gap"/>
+        <text x="632" y="400" class="t-s">empty or unconfirmed: a gap, sent to its owner</text>
+
+        <!-- Navigator -> owners (gaps) -->
+        <path d="M415,287 L415,452" class="ln-gap" fill="none" marker-end="url(#m-gap)"/>
+        <text x="425" y="360" class="t-lg">gap found:</text>
+        <text x="425" y="378" class="t-lg">proposal to</text>
+        <text x="425" y="396" class="t-lg">the owner</text>
+
+        <!-- owners -> KB (approved) -->
+        <path d="M780,455 L780,424" class="ln-ok" fill="none" marker-end="url(#m-ok)"/>
+        <text x="770" y="445" class="t-lo" text-anchor="end">owner approves → structure updated</text>
+
+        <!-- Owners band -->
+        <rect x="300" y="455" width="680" height="160" rx="12" class="owners"/>
+        <text x="320" y="484" class="t-s">OWNERS</text>
+        <rect x="320" y="497" width="290" height="102" rx="9" class="box"/>
+        <text x="338" y="525" class="t-h">The hub</text>
+        <text x="338" y="548" class="t-s">the shared structure, catalogue</text>
+        <text x="338" y="566" class="t-s">and funding; approves its fields</text>
+        <text x="338" y="584" class="t-s">sees which questions fail, and why</text>
+        <rect x="630" y="497" width="330" height="102" rx="9" class="box"/>
+        <text x="648" y="525" class="t-h">Nodes</text>
+        <rect x="712" y="509" width="70" height="22" rx="11" class="chip"/><text x="747" y="524" class="t-c" text-anchor="middle">Sweden</text>
+        <rect x="788" y="509" width="62" height="22" rx="11" class="chip"/><text x="819" y="524" class="t-c" text-anchor="middle">France</text>
+        <rect x="856" y="509" width="92" height="22" rx="11" class="chip"/><text x="902" y="524" class="t-c" text-anchor="middle">Czech Rep.</text>
+        <text x="648" y="557" class="t-s">each runs its own service and owns</text>
+        <text x="648" y="575" class="t-s">its records; approves changes to them;</text>
+        <text x="648" y="593" class="t-s">visible fairly, gets well-formed requests</text>
+
+        <text x="20" y="600" class="t-s">Hypha is only the channel</text>
+        <text x="20" y="618" class="t-s">between agent and owners</text>
+      </svg>
+      </div>
+    </section>
+
+    <div class="grid three">
+      <section class="panel"><span class="eyebrow">for the researcher</span><h2>One front door</h2>
+        <p class="note">One question instead of dozens of websites. The answer names the technique, the Nodes that offer it and the funding, with a source for every fact. When the structure can’t answer, it says so instead of guessing.</p></section>
+      <section class="panel"><span class="eyebrow">for the hub</span><h2>Gaps you can see</h2>
+        <p class="note">Every miss arrives sorted: a structure gap (no field yet) or a knowledge gap (empty or out of date). The shared standard grows from real questions, and nothing changes without approval.</p></section>
+      <section class="panel"><span class="eyebrow">for the Nodes</span><h2>Their own word</h2>
+        <p class="note">Each Node answers for itself from its own service and approves every change to its own records. Every Node that offers a technique is listed, connected or not.</p></section>
+    </div>
+  </main>
+
+  <main id="page-live" class="page">
+  <section class="panel" aria-labelledby="h-find">
+    <div class="head"><h2 id="h-find">Which technology fits my sample, and which Node offers it?</h2><span class="eyebrow">values filled from public sources · each Node confirms its own</span></div>
+    <form class="row" id="findform">
+      <label class="eyebrow" for="stype">Sample type</label>
+      <select id="stype"></select>
+      <label class="row" for="needlive" style="gap:6px"><input type="checkbox" id="needlive" checked style="flex:none"> live imaging</label>
+      <button class="primary" type="submit">Find</button>
+    </form>
+    <p class="note"><span class="pill ok">approved</span> the Node confirmed it, so it is a fact. <span class="pill warn">waiting</span> found in a public source, not yet confirmed by the Node.</p>
+    <div id="found"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-net">
+    <div class="head"><h2 id="h-net">The consortium</h2><span class="eyebrow">hub + Node services, each answers for itself</span></div>
+    <div class="grid" id="nodes"><p class="note">Asking the Nodes…</p></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-ask">
+    <div class="head"><h2 id="h-ask">Ask the structure</h2><span class="eyebrow">hub · find_technology → who_to_ask</span></div>
+    <form class="row" id="askform">
+      <label class="eyebrow" for="q" style="flex-basis:100%">Technique or sample</label>
+      <input id="q" value="spheroid" autocomplete="off">
+      <button class="primary" type="submit">Ask</button>
+    </form>
+    <div class="row" id="chips"></div>
+    <div id="answer"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-fund">
+    <div class="head"><h2 id="h-fund">Funding for access</h2>
+      <div class="row"><label class="eyebrow" for="who">open to</label>
+        <select id="who"><option value="sme">Start-ups and SMEs</option><option value="early career">Early-career scientists</option><option value="academic">Academic researchers</option></select></div>
+    </div>
+    <div class="grid" id="funding"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-trail">
+    <div class="head"><h2 id="h-trail">Proposals to owners</h2><span class="eyebrow">audit trail · who proposed, when, who decided</span></div>
+    <div class="row" id="trailsum"></div>
+    <div class="scroll"><table><thead><tr><th>Owner</th><th>Change</th><th>Why</th><th>Status</th><th>When</th></tr></thead><tbody id="trail"></tbody></table></div>
+    <button type="button" class="chip" id="trailmore">Show all</button>
+    <p class="note">Agents can only propose. Only the owner, holding the owner key, approves or rejects. Refreshes every 10 seconds.</p>
+  </section>
+  </main>
+
+  <main id="page-connect" class="page" hidden>
+    <section class="panel">
+      <div class="head"><h2>Query the consortium yourself</h2><span class="eyebrow">public · no login · read and propose, never decide</span></div>
+      <p class="note">Everything on this page comes from public services on Hypha. Anyone can read them and send a proposal; only the owner, holding the owner key, approves a change.</p>
+      <p class="note"><strong>Use the full addresses below.</strong> The workspace address on its own opens Hypha’s admin page, which asks for a login. The addresses change when the services restart; this page always shows the current ones.</p>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>1 · Through an AI agent</h2><span class="eyebrow">MCP · Claude Code, Claude Desktop, Cursor…</span></div>
+      <p class="note">Add the hub and the Node services, then ask in plain language, e.g. “Where can I get high-content screening in Sweden?”. For the Navigator’s rules (sources, no guessing), use <code>agent/navigator.md</code> as the system prompt.</p>
+      <div class="code"><button type="button" class="chip copy">Copy</button><pre id="c-mcp"></pre></div>
+      <p class="note">MCP addresses, for other clients:</p>
+      <div class="code"><button type="button" class="chip copy">Copy</button><pre id="c-urls"></pre></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>2 · Plain web calls</h2><span class="eyebrow">curl, a browser, any language</span></div>
+      <p class="note">Each tool is a URL: <code>services/&lt;service&gt;/&lt;tool&gt;?&lt;argument&gt;=&lt;value&gt;</code>. The answer is JSON inside a string, so decode it twice (<code>jq 'fromjson'</code>).</p>
+      <div class="code"><button type="button" class="chip copy">Copy</button><pre id="c-curl"></pre></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>3 · Python</h2><span class="eyebrow">for building agents · pip install hypha-rpc==0.21.47 pydantic</span></div>
+      <div class="code"><button type="button" class="chip copy">Copy</button><pre id="c-py"></pre></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>The tools</h2><span class="eyebrow">hub: eric-hub · each Node: its own service</span></div>
+      <div class="scroll"><table><thead><tr><th>Service</th><th>Tool</th><th>What it answers</th></tr></thead><tbody id="tools"></tbody></table></div>
+    </section>
+  </main>
+
+  <main id="page-owner" class="page" hidden>
+    <section class="panel">
+      <div class="head"><h2>Node owner: approve or reject</h2><span class="eyebrow">human in the loop · the AI can propose, never decide</span></div>
+      <form class="row" id="ownerform">
+        <label class="eyebrow" for="osvc">I am</label>
+        <select id="osvc"></select>
+        <label class="eyebrow" for="okey">owner key</label>
+        <input id="okey" type="password" autocomplete="off" placeholder="only the owner has it" style="flex:0 1 260px">
+        <input id="ofilter" placeholder="filter, e.g. light-sheet" autocomplete="off" style="flex:0 1 240px">
+        <button class="primary" type="submit">Show waiting</button>
+      </form>
+      <p class="note" id="ostatus">Choose who you are, paste your key, and show what is waiting for you.</p>
+      <div class="scroll"><table><thead><tr><th>Id</th><th>About</th><th>Proposed</th><th>Evidence</th><th>Decide</th></tr></thead><tbody id="olist"></tbody></table></div>
+      <div class="row"><button type="button" class="chip" id="oall" hidden>Approve all shown</button></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Every panel calls a live service on Hypha, the communication channel. Each Node runs its own service and keeps its own data.</span>
+    <span>Services: <a id="raw" href="#">workspace</a></span>
+  </footer>
+</div>
+
+<script>
+const BASE = "__CONSORTIUM__";
+const NODES = __NODES__;
+const TODAY = new Date();
+const $ = (id) => document.getElementById(id);
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+const pill = (text, kind) => el("span", { class: "pill " + kind, text });
+function kv(pairs) {
+  const dl = el("dl", { class: "kv" });
+  for (const [k, v] of pairs) if (v) dl.append(el("dt", { text: k }), el("dd", { text: v }));
+  return dl;
+}
+function source(s) {
+  if (!s) return null;
+  const p = el("div", { class: "src" }, "Source: ");
+  if (s.url && /^https?:\/\//.test(s.url)) p.append(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.name }));
+  else p.append(s.name || "");
+  return p;
+}
+async function call(svc, fn, params) {
+  const qs = new URLSearchParams(params || {}).toString();
+  const r = await fetch(`${BASE}/services/${svc}/${fn}${qs ? "?" + qs : ""}`);
+  if (!r.ok) throw new Error(`${svc}.${fn}: HTTP ${r.status}`);
+  let v = await r.json();
+  return typeof v === "string" ? JSON.parse(v) : v;
+}
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function deadline(text) {
+  const m = /(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/.exec(text || "");
+  return m && MONTHS[m[2].toLowerCase()] != null ? new Date(+m[3], MONTHS[m[2].toLowerCase()], +m[1], 23, 59) : null;
+}
+
+/* The consortium */
+async function loadNodes() {
+  const box = $("nodes");
+  const hub = el("div", { class: "card" }, el("h3", { text: "Consortium hub" }),
+    el("div", { class: "row" }, pill("eric-hub", "acc")),
+    el("p", { class: "note", text: "Shared structure, technology catalogue, funding and training. Knows which Node to ask." }));
+  const cards = [hub];
+  for (const s of NODES) {
+    try {
+      const a = await call(s, "about");
+      cards.push(el("div", { class: "card" }, el("h3", { text: a.label }),
+        el("div", { class: "row" }, pill(s, "acc"), (a.approved_changes || []).length ? pill(a.approved_changes.length + " approved change(s)", "ok") : null),
+        kv([["Country", (a.country || []).join(", ")], ["Access via", (a.gives_access_via || []).join(", ")],
+            ["Technologies", String(a.technologies_listed ?? "")]]), source(a.source)));
+    } catch (e) { cards.push(el("div", { class: "card" }, el("h3", { text: s }), el("p", { class: "err", text: "Not answering: " + e.message }))); }
+  }
+  box.replaceChildren(...cards);
+}
+
+/* Ask the structure */
+const CHIPS = ["spheroid", "organoid", "high content", "light sheet", "lattice", "cryo-ET"];
+async function ask(text) {
+  const out = $("answer");
+  out.replaceChildren(el("p", { class: "note", text: "Asking the hub…" }));
+  try {
+    const hits = await call("eric-hub", "find_technology", { text });
+    if (!hits.length) {
+      out.replaceChildren(el("div", { class: "gapbox" },
+        el("div", { class: "row" }, pill("not a technique", "gap"), el("strong", { text: `“${text}” is not a technique name in the catalogue` })),
+        el("span", { text: "If it is a sample (spheroid, organoid, tissue), use “Which technology fits my sample?” above: it searches the sample types each Node has confirmed." }),
+        el("span", { class: "note", text: "If no sample type fits, that is a gap: it goes to the hub as a word-list proposal, and the values go to the Nodes." })));
+      return;
+    }
+    const list = el("div", { class: "grid" });
+    for (const h of hits) {
+      const b = el("button", { type: "button", class: "chip", text: "Who offers it?" });
+      const card = el("div", { class: "card" }, el("h3", { text: h.label }),
+        kv([["Category", [...(h.category || []), ...(h.sub_category || [])].join(" › ")], ["Ontology", h.ontology_term]]),
+        source(h.source), el("div", { class: "row" }, b));
+      b.addEventListener("click", () => whoOffers(h, card));
+      list.append(card);
+    }
+    out.replaceChildren(list);
+  } catch (e) { out.replaceChildren(el("p", { class: "err", text: e.message })); }
+}
+async function whoOffers(h, card) {
+  const area = el("div", { class: "note", text: "Asking who_to_ask…" });
+  card.append(area);
+  try {
+    const r = await call("eric-hub", "who_to_ask", { technology_id: h.id });
+    const conn = r.nodes.filter((n) => !/not connected/.test(n.ask_service));
+    const other = r.nodes.filter((n) => /not connected/.test(n.ask_service));
+    const box = el("div", { style: "display:grid;gap:6px" },
+      el("span", { class: "eyebrow", text: `${r.nodes.length} Nodes list it` }));
+    for (const n of conn) {
+      box.append(el("div", { class: "row" }, pill("connected", "ok"), `${n.label} (${n.country.join(", ")})`));
+      const pr = n.approved_by_node || { approved: {}, waiting_for_owner: [] };
+      const row = el("div", { class: "row", style: "padding-left:12px" });
+      for (const [field, vals] of Object.entries(pr.approved || {}))
+        for (const v of vals) row.append(pill(`${field.replace(/^(takes_|has_)/, "").replace(/_/g, " ")}: ${v.value}`, "ok"));
+      for (const w of pr.waiting_for_owner || []) row.append(pill(`${w.field.replace(/^(takes_|has_)/, "").replace(/_/g, " ")}: ${w.value} (waiting)`, "warn"));
+      if (!row.childNodes.length) row.append(el("span", { class: "note", text: "No sample type or live-imaging values approved by this Node yet." }));
+      box.append(row);
+    }
+    if (other.length) {
+      const d = el("details", {}, el("summary", { text: `${other.length} more, not connected in this demo` }));
+      d.append(el("p", { class: "note", text: other.map((n) => `${n.label} (${n.country.join(", ")})`).join(" · ") }));
+      box.append(d);
+    }
+    area.replaceWith(box);
+  } catch (e) { area.replaceWith(el("p", { class: "err", text: e.message })); }
+}
+
+/* Funding */
+async function loadFunding() {
+  const box = $("funding");
+  box.replaceChildren(el("p", { class: "note", text: "Asking the hub…" }));
+  try {
+    const list = await call("eric-hub", "funding", { open_to: $("who").value });
+    if (!list.length) { box.replaceChildren(el("p", { class: "note", text: "No scheme in the structure is open to this group." })); return; }
+    box.replaceChildren(...list.map((f) => {
+      const approved = (f.approved_changes || []).filter((c) => c.field === "status_as_written");
+      const last = approved[approved.length - 1];
+      const d = deadline(f.status_as_written);
+      const passed = d && d < TODAY;
+      const status = el("div", { class: "row" });
+      if (last) status.append(pill("owner updated", "ok"), el("span", { class: "old", text: f.status_as_written }));
+      else if (passed) status.append(pill("deadline passed", "warn"), el("span", { text: f.status_as_written }));
+      else status.append(pill(f.status_as_written || "status unknown", f.status_as_written ? "mute" : "gap"));
+      const card = el("div", { class: "card" }, el("h3", { text: f.label }),
+        kv([["Who", f.who_can_apply], ["Covers", f.covers]]), status);
+      if (last) card.append(el("div", { class: "newer" }, el("strong", { text: last.proposed_value }),
+        el("br"), `Approved by the ${last.owner} owner, ${last.decided_at}${last.note ? ": “" + last.note + "”" : ""}`));
+      else if (passed) card.append(el("p", { class: "note", text: "Today is after this date. The Navigator proposes a status update to the owner." }));
+      card.append(source(f.source));
+      return card;
+    }));
+  } catch (e) { box.replaceChildren(el("p", { class: "err", text: e.message })); }
+}
+
+/* Audit trail */
+let SHOW_ALL = false;
+async function loadTrail() {
+  const rows = [];
+  for (const s of ["eric-hub", ...NODES]) {
+    try { for (const p of await call(s, "proposals")) rows.push({ ...p, service: s }); } catch (e) { /* a Node that does not answer shows in the consortium panel */ }
+  }
+  rows.sort((a, b) => (b.decided_at || b.proposed_at).localeCompare(a.decided_at || a.proposed_at));
+  const sum = {};
+  for (const p of rows) { sum[p.service] = sum[p.service] || { w: 0, a: 0, r: 0 }; sum[p.service][p.status === "approved" ? "a" : p.status === "rejected" ? "r" : "w"]++; }
+  $("trailsum").replaceChildren(...Object.entries(sum).map(([s, c]) => el("span", { class: "row", style: "gap:4px" },
+    pill(s, "acc"), c.a ? pill(c.a + " approved", "ok") : null, c.w ? pill(c.w + " waiting", "warn") : null, c.r ? pill(c.r + " rejected", "mute") : null)));
+  $("trailmore").hidden = rows.length <= 12;
+  $("trailmore").textContent = SHOW_ALL ? "Show latest only" : `Show all ${rows.length}`;
+  if (!SHOW_ALL) rows.splice(12);
+  const body = $("trail");
+  if (!rows.length) { body.replaceChildren(el("tr", {}, el("td", { colspan: "5", class: "note", text: "No proposals yet." }))); return; }
+  body.replaceChildren(...rows.map((p) => {
+    const kind = p.status === "approved" ? "ok" : p.status === "rejected" ? "mute" : "warn";
+    return el("tr", {},
+      el("td", {}, pill(p.service, "acc"), el("div", { class: "tabnum", text: p.id })),
+      el("td", {}, el("div", { text: `${p.record} · ${p.field}` }), el("strong", { text: p.proposed_value })),
+      el("td", {}, evidence(p.reason), el("div", { class: "note", text: "by " + p.proposed_by })),
+      el("td", {}, pill(p.status, kind), p.note ? el("div", { class: "note", text: "“" + p.note + "”" }) : null),
+      el("td", { class: "tabnum" }, el("div", { text: "proposed " + p.proposed_at }), p.decided_at ? el("div", { text: "decided " + p.decided_at }) : null));
+  }));
+}
+
+function route() {
+  const cur = ["#live", "#connect", "#owner"].includes(location.hash) ? location.hash.slice(1) : "how";
+  for (const n of ["how", "live", "connect", "owner"]) {
+    $("page-" + n).hidden = n !== cur;
+    if (n === cur) $("tab-" + n).setAttribute("aria-current", "page"); else $("tab-" + n).removeAttribute("aria-current");
+  }
+}
+const ALL = ["eric-hub", ...NODES];
+$("c-mcp").textContent = ALL.map((s) => `claude mcp add --transport http ${s} ${BASE}/mcp/${s}/mcp`).join("\n");
+$("c-urls").textContent = ALL.map((s) => `${s}: ${BASE}/mcp/${s}/mcp`).join("\n");
+$("c-curl").textContent = [
+  `curl -s "${BASE}/services/eric-hub/find_technology?text=light%20sheet" | jq 'fromjson'`,
+  `curl -s "${BASE}/services/eric-hub/funding?open_to=sme" \\`,
+  `  | jq -r 'fromjson | .[] | "\\(.label): \\(.status_as_written)"'`,
+  `curl -s "${BASE}/services/node-sweden/offers?text=confocal" | jq 'fromjson'`].join("\n");
+$("c-py").textContent = `import asyncio, json
+from hypha_rpc import connect_to_server
+
+async def main():
+    api = await connect_to_server({"server_url": "${BASE.split("/").slice(0, 3).join("/")}"})
+    hub = await api.get_service("${BASE.split("/").pop()}/eric-hub")
+    hits = json.loads(await hub.find_technology(text="high content"))
+    print(json.loads(await hub.who_to_ask(technology_id=hits[0]["id"], country="sweden")))
+
+asyncio.run(main())`;
+for (const b of document.querySelectorAll(".copy")) b.addEventListener("click", async () => {
+  const pre = b.nextElementSibling;
+  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; }
+  catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => (b.textContent = "Copy"), 1500);
+});
+async function loadTools() {
+  const rows = [];
+  for (const s of ALL) {
+    try {
+      const info = await (await fetch(`${BASE}/services/${s}`)).json();
+      for (const [name, f] of Object.entries(info.service_schema || {}))
+        rows.push(el("tr", {}, el("td", {}, pill(s, "acc")), el("td", { class: "tabnum", text: name }),
+          el("td", { text: ((f.function || {}).description || "").split("\n")[0] })));
+    } catch (e) { rows.push(el("tr", {}, el("td", { colspan: "3", class: "err", text: s + ": not answering" }))); }
+  }
+  $("tools").replaceChildren(...rows);
+}
+loadTools();
+addEventListener("hashchange", route);
+route();
+function evidence(reason) {
+  const q = /Quote: "([^"]+)"/.exec(reason || "");
+  const u = /(https?:\/\/[^\s)]+)/.exec(reason || "");
+  const d = el("div", {});
+  if (q) d.append(el("span", { text: "“" + (q[1].length > 160 ? q[1].slice(0, 157) + "…" : q[1]) + "” " }));
+  else d.append(el("span", { text: (reason || "").length > 200 ? reason.slice(0, 197) + "…" : reason }));
+  if (u) d.append(el("a", { href: u[1], target: "_blank", rel: "noopener", class: "src", text: "source" }));
+  return d;
+}
+async function loadSampleTypes() {
+  const v = await call("eric-hub", "vocabulary", { card: "sample-type" });
+  const terms = [...v.terms.map((t) => [t.label, "approved"]), ...v.proposed_terms_waiting_for_owner.map((l) => [l, "waiting"])];
+  $("stype").replaceChildren(...terms.map(([l, s]) => el("option", { value: l, text: s === "waiting" ? l + "  (term waiting for the hub)" : l })));
+  const pick = terms.find(([l]) => /3D/.test(l)); if (pick) $("stype").value = pick[0];
+}
+async function find() {
+  const want = $("stype").value, live = $("needlive").checked, out = $("found");
+  out.replaceChildren(el("p", { class: "note", text: "Asking each Node’s own service…" }));
+  const rows = [];
+  for (const s of NODES) {
+    let o; try { o = await call(s, "offers", { text: "" }); } catch (e) { continue; }
+    for (const it of o.offers) {
+      const pr = it.properties; if (!pr) continue;
+      const vals = (field) => [...(pr.approved[field] || []).map((x) => ({ ...x, st: "approved" })),
+        ...pr.waiting_for_owner.filter((w) => w.field === field).map((w) => ({ value: w.value, st: "waiting" }))];
+      const st = vals("takes_sample_type").find((x) => x.value === want);
+      if (!st) continue;
+      const lv = vals("has_live_compatibility").find((x) => x.value === "Live imaging");
+      if (live && !lv) continue;
+      rows.push({ node: o.node, service: s, tech: it.label, st, lv, sp: vals("has_speed") });
+    }
+  }
+  if (!rows.length) {
+    out.replaceChildren(el("div", { class: "gapbox" }, el("div", { class: "row" }, pill("gap", "gap"),
+      el("strong", { text: `No Node has a technique for “${want}”${live ? " with live imaging" : ""} yet` })),
+      el("span", { text: "Either no public source said so, or the value is not filled. This goes to the Nodes as a proposal; your teammate’s agent can try other sources." })));
+    return;
+  }
+  const by = {};
+  for (const r of rows) (by[r.tech] = by[r.tech] || []).push(r);
+  out.replaceChildren(el("div", { class: "grid" }, ...Object.entries(by).map(([tech, rs]) => el("div", { class: "card" },
+    el("h3", { text: tech }),
+    ...rs.map((r) => el("div", { class: "row" }, pill(r.st.st, r.st.st === "approved" ? "ok" : "warn"), el("span", { text: r.node }))),
+    el("div", { class: "row" }, ...[...new Set(rs.flatMap((r) => r.sp.map((x) => x.value)))].map((v) => pill(v, "mute"))),
+    rs[0].st.evidence ? evidence(rs[0].st.evidence) : el("span", { class: "note", text: "Evidence: see Proposals to owners below." })))));
+}
+$("findform").addEventListener("submit", (e) => { e.preventDefault(); find(); });
+$("trailmore").addEventListener("click", () => { SHOW_ALL = !SHOW_ALL; loadTrail(); });
+loadSampleTypes().then(find).catch((e) => $("found").replaceChildren(el("p", { class: "err", text: e.message })));
+async function post(svc, fn, body) {
+  const r = await fetch(`${BASE}/services/${svc}/${fn}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(`${svc}.${fn}: HTTP ${r.status}`);
+  const v = await r.json();
+  return typeof v === "string" ? JSON.parse(v) : v;
+}
+$("osvc").replaceChildren(...["eric-hub", ...NODES].map((s) => el("option", { value: s, text: s === "eric-hub" ? "the hub (eric-hub)" : s })));
+let OWN = [];
+async function loadOwner() {
+  const svc = $("osvc").value, f = $("ofilter").value.trim();
+  $("ostatus").textContent = "Asking " + svc + "…";
+  try {
+    OWN = (await post(svc, "proposals", { status: "waiting" })).filter((p) => !f || p.record.includes(f) || p.proposed_value.includes(f));
+  } catch (e) { $("ostatus").textContent = e.message; return; }
+  $("olist").replaceChildren(...OWN.map((p) => {
+    const ok = el("button", { type: "button", class: "chip", text: "Approve" }), no = el("button", { type: "button", class: "chip", text: "Reject" });
+    ok.addEventListener("click", () => decideOne(p.id, true));
+    no.addEventListener("click", () => decideOne(p.id, false));
+    return el("tr", {}, el("td", { class: "tabnum", text: p.id }), el("td", { text: p.record.split(":").pop() + " · " + p.field }),
+      el("td", {}, el("strong", { text: p.proposed_value })), el("td", {}, evidence(p.reason)), el("td", {}, el("div", { class: "row" }, ok, no)));
+  }));
+  $("oall").hidden = !OWN.length;
+  $("ostatus").textContent = OWN.length ? `${OWN.length} waiting for ${svc}.` : `Nothing waiting for ${svc}${f ? " with “" + f + "”" : ""}.`;
+}
+async function decideOne(id, approve) {
+  const key = $("okey").value.trim();
+  if (!key) { $("ostatus").textContent = "Paste your owner key first."; return false; }
+  try {
+    const r = await post($("osvc").value, "decide", { proposal_id: id, approve, owner_key: key, note: approve ? "Approved on the owner page." : "Rejected on the owner page." });
+    if (r.error) { $("ostatus").textContent = r.error; return false; }
+  } catch (e) { $("ostatus").textContent = e.message; return false; }
+  await loadOwner(); loadTrail(); return true;
+}
+$("ownerform").addEventListener("submit", (e) => { e.preventDefault(); loadOwner(); });
+$("osvc").addEventListener("change", loadOwner);
+$("oall").addEventListener("click", async () => {
+  const ids = OWN.map((p) => p.id), key = $("okey").value.trim();
+  if (!key) { $("ostatus").textContent = "Paste your owner key first."; return; }
+  let n = 0;
+  for (const id of ids) {
+    try { const r = await post($("osvc").value, "decide", { proposal_id: id, approve: true, owner_key: key, note: "Approved on the owner page." }); if (r.error) { $("ostatus").textContent = r.error; break; } n++; } catch (e) { $("ostatus").textContent = e.message; break; }
+  }
+  await loadOwner(); loadTrail(); if (n) $("ostatus").textContent = `Approved ${n}. ` + $("ostatus").textContent;
+});
+$("raw").href = `${BASE}/services`;
+for (const c of CHIPS) {
+  const b = el("button", { type: "button", class: "chip", text: c });
+  b.addEventListener("click", () => { $("q").value = c; ask(c); });
+  $("chips").append(b);
+}
+$("askform").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").value.trim()); });
+$("who").addEventListener("change", loadFunding);
+loadNodes(); ask("spheroid"); loadFunding(); loadTrail();
+setInterval(() => { loadTrail(); loadFunding(); }, 10000);
+</script>
+</body>
+</html>

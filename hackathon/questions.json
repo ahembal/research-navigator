@@ -1,0 +1,196 @@
+[
+ {
+  "question": "Which Nodes in [Country] provide access to [Technology]?",
+  "whyItMatters": "A researcher often prefers access close to home, or in a country their funding covers.",
+  "concepts": [
+   "Node",
+   "Country",
+   "Technology"
+  ],
+  "link": {
+   "route": "r-node-technology",
+   "direction": "forward",
+   "signature": {
+    "source": "node",
+    "target": "technology"
+   }
+  }
+ },
+ {
+  "question": "Where in the infrastructure can I get [Technology]?",
+  "whyItMatters": "Knowing the name of a technique is only half the answer; the other half is who offers it.",
+  "concepts": [
+   "Node",
+   "Technology"
+  ],
+  "link": {
+   "route": "r-node-technology",
+   "direction": "forward",
+   "signature": {
+    "source": "node",
+    "target": "technology"
+   }
+  }
+ },
+ {
+  "question": "Which Nodes are based in [Country]?",
+  "whyItMatters": "The starting point for anyone who wants to work with the infrastructure in their own country.",
+  "concepts": [
+   "Node",
+   "Country"
+  ],
+  "link": {
+   "route": "r-node-country",
+   "direction": "forward",
+   "signature": {
+    "source": "node",
+    "target": "country"
+   }
+  }
+ },
+ {
+  "question": "Which technologies belong to [Sub-category]?",
+  "whyItMatters": "Researchers who know the family of methods can see every technique in it.",
+  "concepts": [
+   "Technology",
+   "Sub-category"
+  ],
+  "link": {
+   "route": "r-technology-subcategory",
+   "direction": "forward",
+   "signature": {
+    "source": "technology",
+    "target": "subcategory"
+   }
+  }
+ },
+ {
+  "question": "Which Nodes provide image data or image analysis services?",
+  "whyItMatters": "Not every request is about a microscope; many are about data and analysis.",
+  "concepts": [
+   "Node",
+   "Technology",
+   "Category"
+  ],
+  "link": {
+   "route": "r-node-technology",
+   "direction": "forward",
+   "signature": {
+    "source": "node",
+    "target": "technology"
+   }
+  }
+ },
+ {
+  "question": "Through which access routes does [Node] open its services?",
+  "whyItMatters": "Each Node opens its services in its own ways; the researcher needs to know which apply.",
+  "concepts": [
+   "Node",
+   "Access route"
+  ],
+  "link": {
+   "route": "r-node-access-route",
+   "direction": "forward",
+   "signature": {
+    "source": "node",
+    "target": "access-route"
+   }
+  }
+ },
+ {
+  "question": "Which funding can cover an access visit at [Node]?",
+  "whyItMatters": "Cost decides whether a visit happens at all.",
+  "concepts": [
+   "Funding scheme",
+   "Node"
+  ],
+  "link": {
+   "route": "r-funding-node",
+   "direction": "forward",
+   "signature": {
+    "source": "funding-scheme",
+    "target": "node"
+   }
+  }
+ },
+ {
+  "question": "Which funding schemes can a [Applicant type] apply for?",
+  "whyItMatters": "Eligibility depends on who is applying: early-career, industry, a specific country.",
+  "concepts": [
+   "Funding scheme",
+   "Applicant type"
+  ],
+  "link": {
+   "route": "r-funding-applicant",
+   "direction": "forward",
+   "signature": {
+    "source": "funding-scheme",
+    "target": "applicant-type"
+   }
+  }
+ },
+ {
+  "question": "Is there training for [Technology]?",
+  "whyItMatters": "Before using a technique, many researchers want to learn it first.",
+  "concepts": [
+   "Training resource",
+   "Technology"
+  ],
+  "link": {
+   "route": "r-training-technology",
+   "direction": "forward",
+   "signature": {
+    "source": "training-resource",
+    "target": "technology"
+   }
+  }
+ },
+ {
+  "question": "Which courses are given [Training delivery]?",
+  "whyItMatters": "Online or in person changes who can take part.",
+  "concepts": [
+   "Training resource",
+   "Training delivery"
+  ],
+  "link": {
+   "route": "r-training-delivery",
+   "direction": "forward",
+   "signature": {
+    "source": "training-resource",
+    "target": "training-delivery"
+   }
+  }
+ },
+ {
+  "question": "Which image data repositories can hold my image data?",
+  "whyItMatters": "Funders and journals ask for data to be shared after the experiment.",
+  "concepts": [
+   "Image data repository",
+   "Data service"
+  ],
+  "link": {
+   "route": "r-repository-service",
+   "direction": "forward",
+   "signature": {
+    "source": "data-service",
+    "target": "image-data-repository"
+   }
+  }
+ },
+ {
+  "question": "Which data services help me deposit data in [Image data repository]?",
+  "whyItMatters": "Depositing image data is easier with help from a service that knows the repository.",
+  "concepts": [
+   "Data service",
+   "Image data repository"
+  ],
+  "link": {
+   "route": "r-repository-service",
+   "direction": "forward",
+   "signature": {
+    "source": "data-service",
+    "target": "image-data-repository"
+   }
+  }
+ }
+]

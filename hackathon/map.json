@@ -1,0 +1,2395 @@
+{
+ "version": 3,
+ "cards": [
+  {
+   "id": "node",
+   "label": "Node",
+   "description": "A national or regional Euro-BioImaging Node. Researchers get access through a Node.",
+   "type": "http://www.w3.org/ns/org#Organization",
+   "terms": []
+  },
+  {
+   "id": "facility",
+   "label": "Facility",
+   "description": "A lab or core facility that runs technologies. It is part of a Node.",
+   "type": "http://www.w3.org/ns/org#OrganizationalUnit",
+   "terms": []
+  },
+  {
+   "id": "technology",
+   "label": "Technology",
+   "description": "An imaging technology or technique: a named method with what it shows, what samples it takes and what it needs. On the EuBI portal's technology list, in a technique file, or both.",
+   "terms": []
+  },
+  {
+   "id": "country",
+   "label": "Country",
+   "description": "The country a Node is in.",
+   "terms": [
+    {
+     "id": "bulgaria",
+     "label": "Bulgaria",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "czech-republic",
+     "label": "Czech Republic",
+     "synonyms": [
+      "Czechia"
+     ],
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "embl",
+     "label": "EMBL",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "israel",
+     "label": "Israel",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "poland",
+     "label": "Poland",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "spain",
+     "label": "Spain",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "algeria",
+     "label": "Algeria",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "argentina",
+     "label": "Argentina",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "australia",
+     "label": "Australia",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "brazil",
+     "label": "Brazil",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "canada",
+     "label": "Canada",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "croatia",
+     "label": "Croatia",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "czechia",
+     "label": "Czechia",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "germany",
+     "label": "Germany",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "india",
+     "label": "India",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "ireland",
+     "label": "Ireland",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "japan",
+     "label": "Japan",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "lithuania",
+     "label": "Lithuania",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "mexico",
+     "label": "Mexico",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "slovakia",
+     "label": "Slovakia",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "switzerland",
+     "label": "Switzerland",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "thailand",
+     "label": "Thailand",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tunisia",
+     "label": "Tunisia",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "turkey",
+     "label": "Turkey",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "ukraine",
+     "label": "Ukraine",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "category",
+   "label": "Category",
+   "description": "The top level of the EuBI portal's technology hierarchy.",
+   "terms": []
+  },
+  {
+   "id": "subcategory",
+   "label": "Sub-category",
+   "description": "The second level of the EuBI portal's technology hierarchy.",
+   "terms": []
+  },
+  {
+   "id": "technique-family",
+   "label": "Technique family",
+   "description": "A family a technique file groups its techniques in, such as Cryo-ET or Volume EM: how that source's experts group techniques, beside the EuBI portal's sub-categories.",
+   "terms": []
+  },
+  {
+   "id": "source-list",
+   "label": "Source list",
+   "description": "The list that describes a technology: where its statements come from.",
+   "terms": []
+  },
+  {
+   "id": "application",
+   "label": "Biological question",
+   "description": "What a researcher wants to learn from the sample: what the technology reads out.",
+   "terms": []
+  },
+  {
+   "id": "sample-type",
+   "label": "Sample type",
+   "description": "The kind of sample the researcher brings.",
+   "terms": []
+  },
+  {
+   "id": "resolution-class",
+   "label": "Resolution class",
+   "description": "The level of detail a technology typically reaches, as a class.",
+   "terms": []
+  },
+  {
+   "id": "three-d",
+   "label": "3D capability",
+   "description": "Whether a technology gives three-dimensional information.",
+   "terms": []
+  },
+  {
+   "id": "live-compatibility",
+   "label": "Live compatibility",
+   "description": "Whether a technology can image living samples.",
+   "terms": []
+  },
+  {
+   "id": "speed-class",
+   "label": "Speed class",
+   "description": "How fast a technology records: the time scale of what it can follow.",
+   "terms": []
+  },
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "description": "Where the image contrast comes from: a fluorescent label, the sample itself, or both.",
+   "terms": []
+  },
+  {
+   "id": "entry-type",
+   "label": "Entry type",
+   "description": "What kind of entry this is in its technique file: an imaging technique, or something listed beside the techniques (a preparation step, a mode, a capability).",
+   "terms": []
+  },
+  {
+   "id": "portfolio-status",
+   "label": "Portfolio status",
+   "description": "Where a technology stands in the Euro-BioImaging portfolio.",
+   "terms": []
+  },
+  {
+   "id": "review-status",
+   "label": "Review status",
+   "description": "How far a technique file's entry has been checked by experts.",
+   "terms": []
+  },
+  {
+   "id": "supporting-service",
+   "label": "Supporting service",
+   "description": "A service a technique needs besides the imaging itself, such as image analysis, data storage or a kind of sample preparation.",
+   "terms": []
+  },
+  {
+   "id": "number-of-labels",
+   "label": "Number of labels",
+   "description": "How many different labels a technique can tell apart in one sample at the same time.",
+   "terms": []
+  },
+  {
+   "id": "institution",
+   "label": "Institution",
+   "description": "An organisation recognised in its own right, such as a university or research institute, that hosts facilities.",
+   "type": "http://www.w3.org/ns/org#FormalOrganization",
+   "terms": []
+  },
+  {
+   "id": "funding-scheme",
+   "label": "Funding scheme",
+   "description": "A source of money that can pay for access to imaging services, with who may apply and what it covers.",
+   "terms": []
+  },
+  {
+   "id": "training-resource",
+   "label": "Training resource",
+   "description": "A course, event, programme or material that helps people learn imaging or image analysis.",
+   "terms": []
+  },
+  {
+   "id": "training-provider",
+   "label": "Training provider",
+   "description": "An organisation that offers training resources.",
+   "type": "https://schema.org/Organization",
+   "terms": []
+  },
+  {
+   "id": "web-content",
+   "label": "Website content",
+   "description": "A page, news post, event or project on the Euro-BioImaging website.",
+   "terms": []
+  },
+  {
+   "id": "image-data-repository",
+   "label": "Image data repository",
+   "description": "A public archive where image data can be deposited, found and reused.",
+   "terms": []
+  },
+  {
+   "id": "access-route",
+   "label": "Access route",
+   "description": "The programme through which a Node gives access to its technologies, as the access portal names it.",
+   "terms": [
+    {
+     "id": "euro-bioimaging",
+     "label": "Euro-BioImaging",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "industry-access",
+     "label": "Industry access",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    },
+    {
+     "id": "isidor-access",
+     "label": "Isidor access",
+     "source": "EuBI access portal API (EAP2), snapshot 2026-10-14"
+    }
+   ]
+  },
+  {
+   "id": "funding-type",
+   "label": "Funding type",
+   "description": "What kind of funding a scheme is, such as an open call or a research grant.",
+   "terms": [
+    {
+     "id": "open-call",
+     "label": "Open call",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "eu-project-topic",
+     "label": "EU project (topic)",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "node-fund",
+     "label": "Node fund",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "international",
+     "label": "International",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "national",
+     "label": "National",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    }
+   ]
+  },
+  {
+   "id": "applicant-type",
+   "label": "Applicant type",
+   "description": "Who is asking for access or funding: where they work and at what stage.",
+   "terms": [
+    {
+     "id": "academic-researcher",
+     "label": "Academic researcher",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "early-career-scientist",
+     "label": "Early-career scientist",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "start-up-or-sme",
+     "label": "Start-up or SME",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "researcher-from-a-low-or-middle-income-country",
+     "label": "Researcher from a low- or middle-income country",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "researcher-from-an-embl-member-state",
+     "label": "Researcher from an EMBL member state",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "uk-based-researcher",
+     "label": "UK-based researcher",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "researcher-affiliated-with-poland",
+     "label": "Researcher affiliated with Poland",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "researcher-at-a-dutch-university-or-institute",
+     "label": "Researcher at a Dutch university or institute",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "finnish-sme",
+     "label": "Finnish SME",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "researchers-in-academia",
+     "label": "Researchers in academia",
+     "definition": "Scientists working at universities and research institutes.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "starts with",
+       "card": "access-step",
+       "term": "initial-consult"
+      }
+     ]
+    },
+    {
+     "id": "researchers-in-industry",
+     "label": "Researchers in industry",
+     "definition": "Scientists working in companies, including start-ups and SMEs.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "starts with",
+       "card": "access-step",
+       "term": "initial-consult"
+      }
+     ]
+    },
+    {
+     "id": "start-ups-and-smes",
+     "label": "Start-ups and SMEs",
+     "definition": "Small and medium-sized companies; they have their own funded access pilot.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/funding/"
+    }
+   ]
+  },
+  {
+   "id": "research-topic",
+   "label": "Research topic",
+   "description": "The research area a funding scheme is restricted to, or any topic.",
+   "terms": [
+    {
+     "id": "any-research-topic",
+     "label": "Any research topic",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "infectious-diseases",
+     "label": "Infectious diseases",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "cancer-research",
+     "label": "Cancer research",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "plant-agro-and-environmental-science",
+     "label": "Plant, agro and environmental science",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    },
+    {
+     "id": "imaging-across-scales-2-3-modalities",
+     "label": "Imaging across scales (2–3 modalities)",
+     "source": "Euro-BioImaging funding page, read 2026-10-22"
+    }
+   ]
+  },
+  {
+   "id": "access-step",
+   "label": "Access step",
+   "description": "A stage of getting access to imaging services, from the first consultation to service provision.",
+   "terms": [
+    {
+     "id": "initial-consult",
+     "label": "Initial consult",
+     "definition": "Choose technologies and Nodes, with advice from Euro-BioImaging staff if needed.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "followed by",
+       "card": "access-step",
+       "term": "access-proposal-request"
+      },
+      {
+       "type": "carried out by",
+       "card": "role",
+       "term": "user"
+      },
+      {
+       "type": "carried out by",
+       "card": "role",
+       "term": "euro-bioimaging-staff"
+      }
+     ]
+    },
+    {
+     "id": "access-proposal-request",
+     "label": "Access proposal request",
+     "definition": "Submit an access proposal for the chosen technologies and Nodes.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "followed by",
+       "card": "access-step",
+       "term": "scientific-advice"
+      },
+      {
+       "type": "fast track to",
+       "card": "access-step",
+       "term": "technical-advice"
+      },
+      {
+       "type": "carried out by",
+       "card": "role",
+       "term": "user"
+      }
+     ]
+    },
+    {
+     "id": "scientific-advice",
+     "label": "Scientific advice",
+     "definition": "External experts give scientific advice on the application.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "followed by",
+       "card": "access-step",
+       "term": "technical-advice"
+      },
+      {
+       "type": "carried out by",
+       "card": "role",
+       "term": "external-experts"
+      }
+     ]
+    },
+    {
+     "id": "technical-advice",
+     "label": "Technical advice",
+     "definition": "The Node confirms the technical feasibility, or helps make the plan feasible.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "followed by",
+       "card": "access-step",
+       "term": "service-provision"
+      },
+      {
+       "type": "carried out by",
+       "card": "role",
+       "term": "node"
+      }
+     ]
+    },
+    {
+     "id": "service-provision",
+     "label": "Service provision",
+     "definition": "The Node arranges the access and the user's visit.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/",
+     "relations": [
+      {
+       "type": "carried out by",
+       "card": "role",
+       "term": "node"
+      },
+      {
+       "type": "delivered as",
+       "card": "way-of-access",
+       "term": "visit-to-the-node"
+      },
+      {
+       "type": "delivered as",
+       "card": "way-of-access",
+       "term": "remote-access"
+      },
+      {
+       "type": "delivered as",
+       "card": "way-of-access",
+       "term": "hybrid-access"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "way-of-access",
+   "label": "Way of access",
+   "description": "How access is delivered: on site, remotely, both, or as image analysis alone.",
+   "terms": [
+    {
+     "id": "visit-to-the-node",
+     "label": "Visit to the Node",
+     "definition": "The user travels to the facility and uses the instrument there.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/remote-access/"
+    },
+    {
+     "id": "remote-access",
+     "label": "Remote access",
+     "definition": "Mail-in samples, virtual access to data and software, or remote control of instruments.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/remote-access/"
+    },
+    {
+     "id": "hybrid-access",
+     "label": "Hybrid access",
+     "definition": "Remote and physical access combined in one project.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/remote-access/"
+    },
+    {
+     "id": "standalone-image-analysis",
+     "label": "Standalone image analysis",
+     "definition": "Image analysis without instrument access, for data acquired anywhere.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/image-analysis-services/"
+    }
+   ]
+  },
+  {
+   "id": "user-obligation",
+   "label": "User obligation",
+   "description": "What a user commits to after receiving access.",
+   "terms": [
+    {
+     "id": "acknowledge-euro-bioimaging",
+     "label": "Acknowledge Euro-BioImaging",
+     "definition": "Cite Euro-BioImaging in any work done with its services.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/how-to-acknowledge-us/",
+     "relations": [
+      {
+       "type": "applies after",
+       "card": "access-step",
+       "term": "service-provision"
+      },
+      {
+       "type": "binds",
+       "card": "role",
+       "term": "user"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "label": "Role",
+   "description": "Who takes part in providing access: the user, staff, Nodes, external experts and others.",
+   "terms": [
+    {
+     "id": "user",
+     "label": "User",
+     "definition": "The researcher who applies for and uses the services.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/"
+    },
+    {
+     "id": "euro-bioimaging-staff",
+     "label": "Euro-BioImaging staff",
+     "definition": "The central team: advice on technology, Nodes, funding and access modes.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/need-help/"
+    },
+    {
+     "id": "external-experts",
+     "label": "External experts",
+     "definition": "Scientists outside Euro-BioImaging who give scientific advice.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/"
+    },
+    {
+     "id": "node",
+     "label": "Node",
+     "definition": "An imaging facility (or group of facilities) that provides the service.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/how-to-access/need-help/"
+    },
+    {
+     "id": "bioimage-analysts",
+     "label": "Bioimage analysts",
+     "definition": "Image analysis experts at the Nodes.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/user-services/"
+    },
+    {
+     "id": "data-stewards",
+     "label": "Data stewards",
+     "definition": "Experts who help make image data FAIR.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/fair-data-services/fair-data-stewardship-support/"
+    }
+   ]
+  },
+  {
+   "id": "data-service",
+   "label": "Data service",
+   "description": "An image data service Euro-BioImaging offers, such as data stewardship, analysis or computing support.",
+   "terms": [
+    {
+     "id": "user-data-services",
+     "label": "User Data Services",
+     "definition": "Image data analysis for users, by Bioimage Analysts at the Nodes.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/",
+     "relations": [
+      {
+       "type": "provided by",
+       "card": "role",
+       "term": "bioimage-analysts"
+      },
+      {
+       "type": "available as",
+       "card": "way-of-access",
+       "term": "standalone-image-analysis"
+      }
+     ]
+    },
+    {
+     "id": "community-data-services",
+     "label": "Community Data Services",
+     "definition": "Coordination of community initiatives, standards and representation in Europe.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/"
+    },
+    {
+     "id": "fair-data-services",
+     "label": "FAIR Data Services",
+     "definition": "Support for producing FAIR image data and making it openly available.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/"
+    },
+    {
+     "id": "technical-support",
+     "label": "Technical Support",
+     "definition": "Tool and workflow development for FAIR image data management and analysis.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/"
+    },
+    {
+     "id": "image-analysis-by-expert-analysts",
+     "label": "Image analysis by expert analysts",
+     "definition": "Denoising, registration, segmentation, tracking and other analyses applied to users' data.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/user-services/"
+    },
+    {
+     "id": "bespoke-workflows-and-tools",
+     "label": "Bespoke workflows and tools",
+     "definition": "Custom analysis tools, including machine learning.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/user-services/"
+    },
+    {
+     "id": "high-performance-computing-and-software",
+     "label": "High-performance computing and software",
+     "definition": "Access to computing resources and specialised software.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/user-services/"
+    },
+    {
+     "id": "fair-data-stewardship-support",
+     "label": "FAIR data stewardship support",
+     "definition": "One-to-one consultations with data stewards.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/fair-data-services/fair-data-stewardship-support/",
+     "relations": [
+      {
+       "type": "provided by",
+       "card": "role",
+       "term": "data-stewards"
+      }
+     ]
+    },
+    {
+     "id": "fair-data-resources",
+     "label": "FAIR data resources",
+     "definition": "Guidance material: starter pack, data management plan template, organisation guidelines.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/fair-data-services/fair-data-resources/"
+    },
+    {
+     "id": "fair-trainings-and-workshops",
+     "label": "FAIR trainings and workshops",
+     "definition": "Training on FAIR image data.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/fair-data-services/"
+    },
+    {
+     "id": "support-for-image-data-repositories",
+     "label": "Support for image data repositories",
+     "definition": "Help choosing a repository and depositing data.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/fair-data-services/fair-repositories/"
+    },
+    {
+     "id": "ome-zarr-tools",
+     "label": "OME-Zarr tools",
+     "definition": "Tools for the OME-Zarr / NGFF cloud-ready file format: EuBi-Bridge, ome-zarr-pyramid, BatchConvert.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/technical-support/"
+    },
+    {
+     "id": "band-virtual-desktop",
+     "label": "BAND virtual desktop",
+     "definition": "A virtual desktop for bioimage analysis in the cloud.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/tool-development/band-virtual-analysis-desktop/"
+    },
+    {
+     "id": "preclinical-data-tools",
+     "label": "Preclinical data tools",
+     "definition": "XNAT-PIC and an XNAT instance for annotating, curating and sharing preclinical image data.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/technical-support/"
+    },
+    {
+     "id": "medical-image-analysis-tools",
+     "label": "Medical image analysis tools",
+     "definition": "Tools for medical image analysis.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/tool-development/"
+    },
+    {
+     "id": "representation-in-eosc-and-eu-projects",
+     "label": "Representation in EOSC and EU projects",
+     "definition": "Representing the image data community towards European funders and policy.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/community-services/"
+    },
+    {
+     "id": "coordination-of-community-initiatives",
+     "label": "Coordination of community initiatives",
+     "definition": "Joint work with foundingGIDE, AI4Life and other initiatives.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/data-services/community-services/"
+    },
+    {
+     "id": "image-data-community-days",
+     "label": "Image Data Community Days",
+     "definition": "Euro-BioImaging's community events on image data.",
+     "source": "Euro-BioImaging website, access and services pages, as collected in Data Atlas 2026-10-23, https://www.eurobioimaging.eu/image-data-services/community-data-initiatives/"
+    }
+   ]
+  },
+  {
+   "id": "training-purpose",
+   "label": "Training purpose",
+   "description": "What a learner wants to achieve with a training resource.",
+   "terms": [
+    {
+     "id": "workflow",
+     "label": "Work with imaging data, from acquisition to deposition",
+     "definition": "The research workflow: acquisition, curation, analysis, deposition.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "prepare-samples",
+     "label": "Prepare samples",
+     "definition": "Prepare and handle samples for imaging.",
+     "broader": [
+      "workflow"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "acquire",
+     "label": "Acquire images",
+     "definition": "Use an imaging technology correctly to record images.",
+     "broader": [
+      "workflow"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "curate",
+     "label": "Curate and manage image data",
+     "definition": "Organise, describe and look after image data.",
+     "broader": [
+      "workflow"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "analyse",
+     "label": "Analyse images",
+     "definition": "Process and analyse images to obtain results.",
+     "broader": [
+      "workflow"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "deposit",
+     "label": "Share and deposit data",
+     "definition": "Make image data available to others, e.g. in a repository such as the BioImage Archive.",
+     "broader": [
+      "workflow"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "run-facility",
+     "label": "Run an imaging facility",
+     "definition": "Operate an imaging core facility: its technology, operations and management.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "support-users",
+     "label": "Support facility users",
+     "definition": "Provide services and support to the users of an imaging facility.",
+     "broader": [
+      "run-facility"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "teach",
+     "label": "Teach and train others",
+     "definition": "Train facility users and colleagues.",
+     "broader": [
+      "run-facility"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "communicate-manage",
+     "label": "Communicate and manage",
+     "definition": "Communication, management and soft skills for facility staff.",
+     "broader": [
+      "run-facility"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "career",
+     "label": "Develop a career in imaging",
+     "definition": "Build a career as an imaging scientist, through education, mentoring or exchange.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "training-topic",
+   "label": "Training topic",
+   "description": "The technique or field a training resource is about, as an EDAM topic where one fits.",
+   "terms": [
+    {
+     "id": "topic-0611",
+     "label": "Electron microscopy",
+     "definition": "Any form of microscopy that uses a beam of accelerated electrons to image a sample. Electron microscopes can image at higher resolution than light microscopy due to the smaller de Broglie wavelength of the electrons.",
+     "broader": [
+      "topic-microscopy"
+     ],
+     "sameAs": [
+      "http://edamontology.org/topic_0611"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-2229",
+     "label": "Cytology",
+     "sameAs": [
+      "http://edamontology.org/topic_2229"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-3383",
+     "label": "Bioimaging",
+     "definition": "The use of imaging techniques to understand biology.",
+     "sameAs": [
+      "http://edamontology.org/topic_3383"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-3385",
+     "label": "Light microscopy",
+     "definition": "Light microscopy regroups all techniques in microscopy using light to illuminate and produce an image of a sample.",
+     "broader": [
+      "topic-microscopy"
+     ],
+     "sameAs": [
+      "http://edamontology.org/topic_3385"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-3444",
+     "label": "Magnetic resonance imaging",
+     "definition": "Technique using magnetic fields and radio waves to generate images of organs.",
+     "sameAs": [
+      "http://edamontology.org/topic_3444"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-3474",
+     "label": "Machine learning",
+     "broader": [
+      "topic-artificial-intelligence"
+     ],
+     "sameAs": [
+      "http://edamontology.org/topic_3474"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-fluorescent-microscopy",
+     "label": "Fluorescence microscopy",
+     "definition": "Techniques in microscopy based on the use of fluorescent molecules that emit light upon excitation.",
+     "broader": [
+      "topic-3385"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-light-sheet-microscopy",
+     "label": "Light sheet microscopy",
+     "definition": "Fluorescence microscopy technique where the illumination of the sample is performed along a plane and where the detection arm collects the emitted fluorescence from this plane.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-microscopy",
+     "label": "Microscopy",
+     "definition": "The use of microscopes to enlarge objects that are too small to be seen with the naked eye.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-super-resolution-microscopy",
+     "label": "Super-resolution microscopy",
+     "definition": "Group of microscopy techniques that circumvent the diffration limit and therefore allow for a greater spatial resolution  limit.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-widefield-microscopy",
+     "label": "Widefield microscopy",
+     "definition": "Widefield microscopy is a fluorescence microscopy technique in which the entire sample is illuminated concurrently, and the emission is either visualised by an observer, or captured by a camera.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-r7lelbfkbgks401yksvtnck",
+     "label": "Transmission electron microscopy",
+     "definition": "In TEM, a beam of electrons is transmitted through an ultrathin sample (typically less than 100 nm thick). Transmitted electrons interact with the sample and are focused onto an imaging device such as a fluorescent screen, photographic film or camera.",
+     "broader": [
+      "topic-0611"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-r8xutd89jcyeuaavebe9mkw",
+     "label": "In-vivo imaging",
+     "definition": "imaging in the living body of a plant or an animal",
+     "broader": [
+      "topic-rl4rpcxliu9uznrgcbcsnp"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-r8oqpuejkzjnqctb4x3jquj",
+     "label": "Single molecule localisation microscopy",
+     "definition": "SMLM is based on a temporal separation of the emission of fluorescent molecules, allowing a fitting and precise localisation of these molecules.",
+     "broader": [
+      "topic-super-resolution-microscopy",
+      "topic-widefield-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-r9cmje2zuxydw6aqavfhwsm",
+     "label": "Confocal microscopy",
+     "definition": "Confocal microscopy is fluorescence microscopy in which a pinhole rejects light from out-of-focus planes, allowing an increase in contrast and spatial resolution, mostly axially.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-r9o3hmiajon5iqxxxrukzzr",
+     "label": "Electron tomography",
+     "definition": "Process of tilting a sample and collecting images formed at different angles in an electron beam in order to give enhanced 3D information about the sample.",
+     "broader": [
+      "topic-r7lelbfkbgks401yksvtnck"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rbdp7hwdubejps6prjyfv2v",
+     "label": "Bioimage informatics",
+     "broader": [
+      "topic-3383"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rbhw300pziycttgsamizvk5",
+     "label": "Ultrasonography",
+     "definition": "A diagnostic imaging technique based on the application of ultrasound.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rbklme9dgtzwewxw0juthgg",
+     "label": "Multi-photon microscopy",
+     "definition": "Fluorescence microscopy technique in which the fluorescent molecule is excited by multiple photons of a wavelength longer than the emission of the fluorescent molecule.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rbzslmtdyuedtve2fge61l0",
+     "label": "Scanning electron microscopy",
+     "definition": "In scanning electron microscopy, a focused beam of electrons is raster scanned over the surface of the sample. The image is typically formed by detecting secondary electrons or backscattered electrons.",
+     "broader": [
+      "topic-0611"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rc91jqkkqnsmvg8zug6td7q",
+     "label": "Structured illumination microscopy",
+     "definition": "A patterned illumination interferes with the sample and creates moire fringes which are further processed by an algorithm to increase spatial resolution.",
+     "broader": [
+      "topic-super-resolution-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rdcjx86atjp685sx1zre2ia",
+     "label": "Electron cryotomography",
+     "broader": [
+      "topic-r9o3hmiajon5iqxxxrukzzr",
+      "topic-cryo-electron-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rl4rpcxliu9uznrgcbcsnp",
+     "label": "Live sample imaging",
+     "definition": "imaging of samples in conditions that keeps them alive, allowing the study of dynamic changes.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rmcsmqsnvoturvw2fv8tjn",
+     "label": "Stimulated emission depletion microscopy",
+     "definition": "An increase in spatial resolution is obtained thanks to stimulated emission properties of fluorophores illuminated simultaneously by two lasers.",
+     "broader": [
+      "topic-super-resolution-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rxlevr0chsxztsryo5zwzd",
+     "label": "Scanning transmission electron microscopy",
+     "definition": "Imaging of a thin specimen by a focused electron beam which is scanned over the sample.",
+     "broader": [
+      "topic-r7lelbfkbgks401yksvtnck"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-rwtxncheq9hv7ipvhjqgin",
+     "label": "Data sharing",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-fluorescence-correlative-spectroscopy",
+     "label": "Fluorescence correlation spectroscopy",
+     "definition": "FCS measures fluctuations of fluorescence in a volume, providing after analysis physical parameters of the sample such as diffusion coefficient or concentration.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-fluorescence-lifetime-imaging",
+     "label": "Fluorescence lifetime imaging microscopy",
+     "definition": "Fluorescence microscopy technique based on recording the lifetime of emission of a sample rather than the intensity of emission.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-fluorescence-recovery-after-photobleaching",
+     "label": "Fluorescence recovery after photobleaching",
+     "definition": "Microscopy method for studying kinetics of diffusion of molecules in a sample.",
+     "broader": [
+      "topic-fluorescent-microscopy",
+      "topic-rl4rpcxliu9uznrgcbcsnp"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-foerster-resonance-energy-transfer",
+     "label": "Förster resonance energy transfer",
+     "definition": "FRET allows to study the distance between light sensitive molecules by monitoring the transfer of energy between them.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-multimodal-imaging",
+     "label": "Multimodal imaging",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-intravital-imaging",
+     "label": "Intravital imaging",
+     "definition": "Imaging of live processes performed within living animals, typically by multi-photon imaging techniques.",
+     "broader": [
+      "topic-r8xutd89jcyeuaavebe9mkw"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-photon-force-microscopy",
+     "label": "Photonic force microscopy",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-total-internal-reflection-fluorescence-microscopy",
+     "label": "Total internal reflection fluorescence microscopy",
+     "definition": "Type of microscopy using a high angle of incidence of a laser to produce an evanescent field to selectively excite fluorophores in close proximity to the coverslip.",
+     "broader": [
+      "topic-fluorescent-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-artificial-intelligence",
+     "label": "Artificial intelligence",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-cryo-electron-microscopy",
+     "label": "Cryogenic electron microscopy",
+     "definition": "A method for studying biomolecules and other structures at very low (cryogenic) temperature using electron microscopy.",
+     "broader": [
+      "topic-0611"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-deep-learning",
+     "label": "Deep learning",
+     "definition": "Deep learning is part of a broader family of machine learning methods incorporating feature learning or representation learning (techniques that allow a system to automatically discover the representations needed for feature detection or classification from raw data). Deep learning is typically based on artificial neural networks.",
+     "broader": [
+      "topic-3474"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-high-throughput-screening",
+     "label": "High-throughput screening",
+     "definition": "Highly automated microscopy to image and analyse large areas and/or large number of samples. Also outside of imaging (as opposed to HCA/HCS), e.g. proteomics, gene expression/transcriptomics, etc.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-medical-imaging",
+     "label": "Medical imaging",
+     "definition": "The use of imaging techniques for clinical purposes for medical research.",
+     "broader": [
+      "topic-3383"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-microtomy",
+     "label": "Microtomy",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-molecular-imaging",
+     "label": "Molecular imaging",
+     "broader": [
+      "topic-medical-imaging"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-optical-coherence-tomography",
+     "label": "Optical coherence tomography",
+     "definition": "OCT is a label free detection technique, that uses low-coherence light to capture micrometer-resolution, two- and three-dimensional images from within scattering tissues.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-sample-clearing",
+     "label": "Sample clearing",
+     "definition": "Sample preparation process that makes sample transparent",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-sample-embedding",
+     "label": "Sample embedding",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-scientific-visualisation",
+     "label": "Scientific visualisation",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-single-particle-cryo-electron-microscopy",
+     "label": "Single-particle cryogenic electron microscopy",
+     "broader": [
+      "topic-r7lelbfkbgks401yksvtnck",
+      "topic-cryo-electron-microscopy"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-x-ray-imaging",
+     "label": "X-ray imaging",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-immunostaining",
+     "label": "Immunostaining",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-spatial-transcriptomics",
+     "label": "Spatial transcriptomics",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topic-tissue-cytometry",
+     "label": "Tissue cytometry",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topics-010",
+     "label": "Label-free imaging",
+     "broader": [
+      "topic-3385"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topics-026",
+     "label": "Neuroimaging",
+     "broader": [
+      "topic-medical-imaging"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topics-028",
+     "label": "Preclinical imaging",
+     "broader": [
+      "topic-medical-imaging"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "topics-032",
+     "label": "Plant imaging",
+     "broader": [
+      "topic-3383"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "analysis-step",
+   "label": "Analysis step",
+   "description": "A step of image analysis that a training resource teaches.",
+   "terms": [
+    {
+     "id": "operation-3443",
+     "label": "Image analysis",
+     "definition": "Image analysis is a process of extraction of meaningful quantitative or qualitative information from (digital) images, by means of digital image processing techniques, typically using computers.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-cell-tracking",
+     "label": "Cell tracking",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-classification",
+     "label": "Image classification",
+     "definition": "An annotation is a metadatum (e.g. a post, explanation, markup) attached to location or other data",
+     "broader": [
+      "operation-3443"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-processing",
+     "label": "Image processing",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-registration",
+     "label": "Image registration",
+     "definition": "Image registration is the process of aligning, by applying geometric transformation, two or more misaligned images.",
+     "broader": [
+      "operation-image-processing"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-segmentation",
+     "label": "Image segmentation",
+     "broader": [
+      "operation-3443",
+      "operation-image-processing"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-stitching",
+     "label": "Image stitching",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-tracking",
+     "label": "Object tracking",
+     "broader": [
+      "operation-3443"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-r7mfwdgojfmkz07ywbdcda0",
+     "label": "Image correction",
+     "definition": "Image correction is the removal of aberrations originating from the imaging instrument, lighting, or sample.",
+     "broader": [
+      "operation-image-processing"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "operation-image-fusion",
+     "label": "Image fusion",
+     "definition": "Image fusion is the process of gathering all the important information from multiple images, and their inclusion into fewer images, usually a single one.",
+     "broader": [
+      "operation-image-processing"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "training-level",
+   "label": "Training level",
+   "description": "How much prior knowledge a training resource expects.",
+   "terms": [
+    {
+     "id": "tess-notspecified",
+     "label": "Not specified",
+     "definition": "Difficulty level not specified",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-beginner",
+     "label": "Beginner",
+     "definition": "The lowest level of difficulty; this content is suitable for beginners on the topic.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-intermediate",
+     "label": "Intermediate",
+     "definition": "Intermediate level of difficulty; suitable for people who already have some knowledge of the topic.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-advanced",
+     "label": "Advanced",
+     "definition": "The highest level of difficulty; this content is suitable for people who have a substantial knowledge of the topic.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "training-audience",
+   "label": "Training audience",
+   "description": "Who a training resource is meant for.",
+   "terms": [
+    {
+     "id": "tess-ugrad",
+     "label": "Undergraduate",
+     "definition": "Undergraduates students, including honours",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-masters",
+     "label": "Masters student",
+     "definition": "Masters by coursework students",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-phd",
+     "label": "PhD student",
+     "definition": "Higher degree research (PhD) students.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-ecr",
+     "label": "Post-doc / Fellow",
+     "definition": "Early career researchers and research fellows.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-researcher",
+     "label": "Academic",
+     "definition": "Academics and other researchers",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-support",
+     "label": "Professional (research-related)",
+     "definition": "Professionals in research related roles",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-professional",
+     "label": "Professional (other)",
+     "definition": "Professionals in non-research related roles",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "facility-staff",
+     "label": "Imaging facility staff",
+     "definition": "Staff of imaging core facilities, including Euro-BioImaging Node staff.",
+     "broader": [
+      "tess-support"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "resource-type",
+   "label": "Resource type",
+   "description": "What form a training resource takes, such as a course, webinar or tutorial.",
+   "terms": [
+    {
+     "id": "tess-meetings-and-conferences",
+     "label": "Meetings and conferences",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-workshops-and-courses",
+     "label": "Workshops and courses",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "webinar",
+     "label": "Webinar",
+     "definition": "An online talk or seminar, often recorded.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-case-study",
+     "label": "Case Study",
+     "definition": "Report describing actually occurring events or scenarios which are used to illustrate scientific or academic principles.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-infographic",
+     "label": "Diagram/Illustration/Infographic",
+     "definition": "Visual media, such as pictures, graphics, diagrams, figures, illustrations, charts, and maps.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-full-course",
+     "label": "Full Course",
+     "definition": "A service of units and lessons used to teach the skills and knowledge required by its curriculum.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-interactive",
+     "label": "Interactive",
+     "definition": "A visual tool with which students can move items around, enter variables, or answer questions.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-reading",
+     "label": "Reading",
+     "definition": "The body of a printed work, which includes reading passages.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-guide",
+     "label": "Student Guide",
+     "definition": "A supplement to a course, created for students, that provides additional content and tutorial instructions for a specific course or topic.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-tutorial",
+     "label": "Tutorial",
+     "definition": "Is a training method that is more interactive and specific that a lecture, often aiming to teach by examples.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-video",
+     "label": "Video Lecture",
+     "definition": "A video lesson or lecture which presents educational material for a topic.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-other",
+     "label": "Other",
+     "definition": "Please, include more information below...",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "resource-collection",
+     "label": "Resource collection",
+     "definition": "A website or portal that gathers many learning materials (articles, videos, tutorials) in one place.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "masters",
+     "label": "Master's programme",
+     "definition": "A university master's degree programme in imaging.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "job-shadowing",
+     "label": "Job shadowing",
+     "definition": "A visit of a few days to two weeks to work alongside staff at another facility.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "mentoring",
+     "label": "Mentoring programme",
+     "definition": "Matched mentor–mentee pairs meeting regularly over several months.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "course-series",
+     "label": "Course series",
+     "definition": "A planned series of courses for one group of learners.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "training-delivery",
+   "label": "Training delivery",
+   "description": "How a training resource is delivered: in person, online or both.",
+   "terms": [
+    {
+     "id": "online",
+     "label": "Online",
+     "definition": "OnlineEventAttendanceMode - an event that is primarily conducted online.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "onsite",
+     "label": "In person",
+     "definition": "OfflineEventAttendanceMode - an event that is primarily conducted offline.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "blended",
+     "label": "Hybrid",
+     "definition": "MixedEventAttendanceMode - an event that is conducted as a combination of both offline and online modes.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "on-demand",
+     "label": "On demand",
+     "definition": "Available online at any time, at the learner's own pace.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "training-cost",
+   "label": "Training cost",
+   "description": "Whether taking part in a training resource costs money.",
+   "terms": [
+    {
+     "id": "tess-free",
+     "label": "Free to all",
+     "definition": "This event is free for all participants",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-charge",
+     "label": "Cost incurred by all",
+     "definition": "This event has an associated charge for participants.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "funded",
+     "label": "Costs covered for participants",
+     "definition": "Travel and stay are reimbursed for selected participants.",
+     "broader": [
+      "tess-free"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "training-eligibility",
+   "label": "Training eligibility",
+   "description": "Who may take part in a training resource.",
+   "terms": [
+    {
+     "id": "tess-first-come-first-served",
+     "label": "First come first served",
+     "definition": "Registrations will be accepted in the order received",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-registration-of-interest",
+     "label": "Registration of interest",
+     "definition": "The organisers will select successful registrants from a list of interested parties",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tess-by-invitation",
+     "label": "By invitation",
+     "definition": "Only invited parties may register (this option may be used on its own or in conjunction with either of the others by specifying both values, e.g. for an event where people are individually invited but only the first X will be able to register)",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "node-staff-only",
+     "label": "Euro-BioImaging Node staff only",
+     "definition": "Open only to staff of Euro-BioImaging Nodes.",
+     "broader": [
+      "tess-registration-of-interest"
+     ],
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "skill-set",
+   "label": "Skill set",
+   "description": "A group of skills a training programme builds.",
+   "terms": [
+    {
+     "id": "cell-imaging-and-molecular-cell-biology",
+     "label": "Cell imaging and molecular cell biology",
+     "definition": "The skill set the website gives for Cell Biology And Advanced Microscopy.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "cell-imaging",
+     "label": "Cell imaging",
+     "definition": "The skill set the website gives for Master In Cell Imaging.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "biomedical-imaging",
+     "label": "Biomedical imaging",
+     "definition": "The skill set the website gives for Msc Advanced Biomedical Imaging.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "molecular-instrumentation-imaging-engineering",
+     "label": "Molecular & Instrumentation Imaging Engineering",
+     "definition": "The skill set the website gives for Msc Imaging Engineering.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "cellular-and-biomedical-imaging",
+     "label": "Cellular and biomedical imaging",
+     "definition": "The skill set the website gives for Msc In Biomedical Imaging.",
+     "source": "Euro-BioImaging website, training pages (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "content-type",
+   "label": "Content type",
+   "description": "Whether a piece of website content is a page, a news post, an event or a project.",
+   "terms": [
+    {
+     "id": "page",
+     "label": "Page",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "post",
+     "label": "Post",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "event",
+     "label": "Event",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "project",
+     "label": "Project",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    }
+   ]
+  },
+  {
+   "id": "scientific-application",
+   "label": "Scientific application",
+   "description": "A field of science that website content is about, as the website tags it.",
+   "terms": [
+    {
+     "id": "cancer",
+     "label": "Cancer",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "cardiovascular-research",
+     "label": "Cardiovascular Research",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "cell-biology",
+     "label": "Cell Biology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "developmental-biology",
+     "label": "Developmental Biology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "drug-development",
+     "label": "Drug Development",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "entomology",
+     "label": "Entomology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "food-science",
+     "label": "Food Science",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "image-analysis",
+     "label": "Image Analysis",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "immunology",
+     "label": "Immunology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "infectious-disease",
+     "label": "Infectious Disease",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "marine-biology",
+     "label": "Marine Biology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "metabolism",
+     "label": "Metabolism",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "micro-and-nanoplastics",
+     "label": "Micro- and Nanoplastics",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "neuroscience",
+     "label": "Neuroscience",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "paleontology",
+     "label": "Paleontology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "plant-biology",
+     "label": "Plant Biology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "preclinical",
+     "label": "Preclinical",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "spatial-biology",
+     "label": "Spatial Biology",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "tools-development",
+     "label": "Tools Development",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    },
+    {
+     "id": "understanding-disease",
+     "label": "Understanding Disease",
+     "source": "Euro-BioImaging website (WordPress API), read 2026-10-23"
+    }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "r-node-country",
+   "source": "node",
+   "target": "country",
+   "label": "located in",
+   "inverse": "has Node",
+   "iri": "https://schema.org/location"
+  },
+  {
+   "id": "r-node-facility",
+   "source": "node",
+   "target": "facility",
+   "label": "includes",
+   "inverse": "part of",
+   "iri": "http://www.w3.org/ns/org#hasSubOrganization"
+  },
+  {
+   "id": "r-node-technology",
+   "source": "node",
+   "target": "technology",
+   "label": "lists on the portal",
+   "inverse": "listed on the portal by"
+  },
+  {
+   "id": "r-facility-technology",
+   "source": "facility",
+   "target": "technology",
+   "label": "offers",
+   "inverse": "offered by"
+  },
+  {
+   "id": "r-technology-category",
+   "source": "technology",
+   "target": "category",
+   "label": "in category",
+   "inverse": "category of"
+  },
+  {
+   "id": "r-technology-subcategory",
+   "source": "technology",
+   "target": "subcategory",
+   "label": "in sub-category",
+   "inverse": "sub-category of"
+  },
+  {
+   "id": "r-described-in",
+   "source": "technology",
+   "target": "source-list",
+   "label": "described in",
+   "inverse": "describes",
+   "iri": "https://schema.org/subjectOf"
+  },
+  {
+   "id": "r-suitable-for",
+   "source": "technology",
+   "target": "application",
+   "label": "suitable for",
+   "inverse": "addressed by"
+  },
+  {
+   "id": "r-compatible-with",
+   "source": "sample-type",
+   "target": "technology",
+   "label": "compatible with",
+   "inverse": "takes sample type"
+  },
+  {
+   "id": "r-reaches",
+   "source": "technology",
+   "target": "resolution-class",
+   "label": "reaches",
+   "inverse": "reached by"
+  },
+  {
+   "id": "r-three-d",
+   "source": "technology",
+   "target": "three-d",
+   "label": "has three-dimensional capability",
+   "inverse": "three-dimensional capability of"
+  },
+  {
+   "id": "r-live",
+   "source": "technology",
+   "target": "live-compatibility",
+   "label": "has live compatibility",
+   "inverse": "live compatibility of"
+  },
+  {
+   "id": "r-speed",
+   "source": "technology",
+   "target": "speed-class",
+   "label": "has speed",
+   "inverse": "speed of"
+  },
+  {
+   "id": "r-contrast",
+   "source": "technology",
+   "target": "contrast",
+   "label": "uses contrast",
+   "inverse": "contrast of"
+  },
+  {
+   "id": "r-entry-type",
+   "source": "technology",
+   "target": "entry-type",
+   "label": "has entry type",
+   "inverse": "entry type of"
+  },
+  {
+   "id": "r-portfolio-status",
+   "source": "technology",
+   "target": "portfolio-status",
+   "label": "has portfolio status",
+   "inverse": "portfolio status of"
+  },
+  {
+   "id": "r-review-status",
+   "source": "technology",
+   "target": "review-status",
+   "label": "has review status",
+   "inverse": "review status of"
+  },
+  {
+   "id": "r-needs-service",
+   "source": "technology",
+   "target": "supporting-service",
+   "label": "needs",
+   "inverse": "needed by"
+  },
+  {
+   "id": "r-detects-labels",
+   "source": "technology",
+   "target": "number-of-labels",
+   "label": "detects at once",
+   "inverse": "detected at once by"
+  },
+  {
+   "id": "r-alternative",
+   "source": "technology",
+   "target": "technology",
+   "label": "has alternative or complement",
+   "inverse": "alternative or complement of"
+  },
+  {
+   "id": "r-prerequisite",
+   "source": "technology",
+   "target": "technology",
+   "label": "has prerequisite",
+   "inverse": "prerequisite of"
+  },
+  {
+   "id": "r-facility-institution",
+   "source": "facility",
+   "target": "institution",
+   "label": "hosted by",
+   "inverse": "hosts"
+  },
+  {
+   "id": "r-node-access-route",
+   "source": "node",
+   "target": "access-route",
+   "label": "gives access via",
+   "inverse": "access route of"
+  },
+  {
+   "id": "r-funding-type",
+   "source": "funding-scheme",
+   "target": "funding-type",
+   "label": "is a",
+   "inverse": "type of"
+  },
+  {
+   "id": "r-funding-node",
+   "source": "funding-scheme",
+   "target": "node",
+   "label": "can pay for access at",
+   "inverse": "access paid by"
+  },
+  {
+   "id": "r-funding-applicant",
+   "source": "funding-scheme",
+   "target": "applicant-type",
+   "label": "open to",
+   "inverse": "can apply to"
+  },
+  {
+   "id": "r-funding-topic",
+   "source": "funding-scheme",
+   "target": "research-topic",
+   "label": "funds research on",
+   "inverse": "funded by"
+  },
+  {
+   "id": "r-funding-step",
+   "source": "funding-scheme",
+   "target": "access-step",
+   "label": "can fund",
+   "inverse": "can be funded by"
+  },
+  {
+   "id": "r-training-provider",
+   "source": "training-resource",
+   "target": "training-provider",
+   "label": "offered by",
+   "inverse": "offers",
+   "iri": "https://schema.org/provider"
+  },
+  {
+   "id": "r-training-purpose",
+   "source": "training-resource",
+   "target": "training-purpose",
+   "label": "helps you",
+   "inverse": "purpose of"
+  },
+  {
+   "id": "r-training-topic",
+   "source": "training-resource",
+   "target": "training-topic",
+   "label": "is about",
+   "inverse": "topic of",
+   "iri": "https://schema.org/about"
+  },
+  {
+   "id": "r-training-step",
+   "source": "training-resource",
+   "target": "analysis-step",
+   "label": "teaches",
+   "inverse": "taught by",
+   "iri": "https://schema.org/teaches"
+  },
+  {
+   "id": "r-training-level",
+   "source": "training-resource",
+   "target": "training-level",
+   "label": "is at level",
+   "inverse": "level of",
+   "iri": "https://schema.org/educationalLevel"
+  },
+  {
+   "id": "r-training-audience",
+   "source": "training-resource",
+   "target": "training-audience",
+   "label": "is for",
+   "inverse": "audience of",
+   "iri": "https://schema.org/audience"
+  },
+  {
+   "id": "r-training-type",
+   "source": "training-resource",
+   "target": "resource-type",
+   "label": "is a",
+   "inverse": "type of",
+   "iri": "https://schema.org/learningResourceType"
+  },
+  {
+   "id": "r-training-delivery",
+   "source": "training-resource",
+   "target": "training-delivery",
+   "label": "is delivered",
+   "inverse": "delivery of"
+  },
+  {
+   "id": "r-training-cost",
+   "source": "training-resource",
+   "target": "training-cost",
+   "label": "costs",
+   "inverse": "cost of"
+  },
+  {
+   "id": "r-training-eligibility",
+   "source": "training-resource",
+   "target": "training-eligibility",
+   "label": "is open to",
+   "inverse": "eligibility of"
+  },
+  {
+   "id": "r-training-skill",
+   "source": "training-resource",
+   "target": "skill-set",
+   "label": "builds",
+   "inverse": "built by"
+  },
+  {
+   "id": "r-training-technology",
+   "source": "training-resource",
+   "target": "technology",
+   "label": "covers technology",
+   "inverse": "covered by training"
+  },
+  {
+   "id": "r-web-technology",
+   "source": "web-content",
+   "target": "technology",
+   "label": "is about technology",
+   "inverse": "mentioned in"
+  },
+  {
+   "id": "r-web-node",
+   "source": "web-content",
+   "target": "node",
+   "label": "is about node",
+   "inverse": "mentioned in"
+  },
+  {
+   "id": "r-web-country",
+   "source": "web-content",
+   "target": "country",
+   "label": "is about country",
+   "inverse": "mentioned in"
+  },
+  {
+   "id": "r-web-application",
+   "source": "web-content",
+   "target": "scientific-application",
+   "label": "is about application",
+   "inverse": "mentioned in"
+  },
+  {
+   "id": "r-web-type",
+   "source": "web-content",
+   "target": "content-type",
+   "label": "is a",
+   "inverse": "type of"
+  },
+  {
+   "id": "r-repository-service",
+   "source": "data-service",
+   "target": "image-data-repository",
+   "label": "supports deposition in",
+   "inverse": "deposition supported by"
+  },
+  {
+   "id": "r-way-of-access",
+   "source": "node",
+   "target": "way-of-access",
+   "label": "offers access as",
+   "inverse": "offered by"
+  },
+  {
+   "id": "r-applicant-step",
+   "source": "applicant-type",
+   "target": "access-step",
+   "label": "starts with",
+   "inverse": "first step for"
+  },
+  {
+   "id": "r-step-next",
+   "source": "access-step",
+   "target": "access-step",
+   "label": "followed by",
+   "inverse": "follows"
+  },
+  {
+   "id": "r-step-fast",
+   "source": "access-step",
+   "target": "access-step",
+   "label": "fast track to",
+   "inverse": "fast-tracked from"
+  },
+  {
+   "id": "r-step-role",
+   "source": "access-step",
+   "target": "role",
+   "label": "carried out by",
+   "inverse": "carries out"
+  },
+  {
+   "id": "r-step-way",
+   "source": "access-step",
+   "target": "way-of-access",
+   "label": "delivered as",
+   "inverse": "delivers"
+  },
+  {
+   "id": "r-obligation-step",
+   "source": "user-obligation",
+   "target": "access-step",
+   "label": "applies after",
+   "inverse": "followed by the obligation"
+  },
+  {
+   "id": "r-obligation-role",
+   "source": "user-obligation",
+   "target": "role",
+   "label": "binds",
+   "inverse": "bound by"
+  },
+  {
+   "id": "r-service-role",
+   "source": "data-service",
+   "target": "role",
+   "label": "provided by",
+   "inverse": "provides"
+  },
+  {
+   "id": "r-service-way",
+   "source": "data-service",
+   "target": "way-of-access",
+   "label": "available as",
+   "inverse": "way of using"
+  },
+  {
+   "id": "r-technology-family",
+   "source": "technology",
+   "target": "technique-family",
+   "label": "in technique family",
+   "inverse": "technique family of"
+  },
+  {
+   "id": "r-family-subcategory",
+   "source": "technique-family",
+   "target": "subcategory",
+   "label": "matches",
+   "inverse": "matched by"
+  }
+ ],
+ "groups": [
+  {
+   "id": "g-technology",
+   "label": "Technology",
+   "description": "Imaging technologies and what they can do: the instruments that implement them, how each source groups them, the resolution, speed and samples they suit, and the status of each entry.",
+   "cards": [
+    "technology",
+    "instrument",
+    "category",
+    "subcategory",
+    "technique-family",
+    "source-list",
+    "application",
+    "sample-type",
+    "resolution-class",
+    "three-d",
+    "live-compatibility",
+    "speed-class",
+    "contrast",
+    "number-of-labels",
+    "supporting-service",
+    "entry-type",
+    "portfolio-status",
+    "review-status"
+   ]
+  },
+  {
+   "id": "g-organisations",
+   "label": "Organisations",
+   "description": "Who offers imaging: Nodes, their facilities, the institutions that host them and the countries they are in.",
+   "cards": [
+    "node",
+    "facility",
+    "institution",
+    "country"
+   ]
+  },
+  {
+   "id": "g-access",
+   "label": "Access and funding",
+   "description": "How a researcher gets access and who pays: access routes and steps, the roles and obligations involved, and funding.",
+   "cards": [
+    "access-route",
+    "way-of-access",
+    "applicant-type",
+    "access-step",
+    "user-obligation",
+    "role",
+    "funding-scheme",
+    "funding-type",
+    "research-topic"
+   ]
+  },
+  {
+   "id": "g-data-services",
+   "label": "Data services",
+   "description": "Services for image data, and the repositories where image data can be deposited.",
+   "cards": [
+    "data-service",
+    "image-data-repository"
+   ]
+  },
+  {
+   "id": "g-training",
+   "label": "Training",
+   "description": "Training resources and who offers them: topics, purposes, levels, audiences, delivery, cost and the skills they build.",
+   "cards": [
+    "training-resource",
+    "training-provider",
+    "training-purpose",
+    "training-topic",
+    "analysis-step",
+    "training-level",
+    "training-audience",
+    "resource-type",
+    "training-delivery",
+    "training-cost",
+    "training-eligibility",
+    "skill-set"
+   ]
+  },
+  {
+   "id": "g-web-content",
+   "label": "Website content",
+   "description": "Pages, news, events and projects on the Euro-BioImaging website, and what they are about.",
+   "cards": [
+    "web-content",
+    "content-type",
+    "scientific-application"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "fields": {
+  "Node": {
+   "slug": {
+    "range": "string",
+    "description": "The Node's name-based address on the access portal today."
+   }
+  },
+  "Facility": {
+   "website": {
+    "range": "uri",
+    "description": "The facility's own web page."
+   },
+   "city": "string"
+  },
+  "Technology": {
+   "proof_of_concept": {
+    "range": "string",
+    "description": "Marked with * on the portal: a proof-of-concept study or in development."
+   },
+   "family": {
+    "range": "string",
+    "description": "The group its technique file puts the entry in, in the file's words."
+   },
+   "abbreviation": "string",
+   "description": {
+    "range": "string",
+    "description": "What the technology is, in plain language."
+   },
+   "variants": "string",
+   "best_for": {
+    "range": "string",
+    "description": "What the technology is best suited for."
+   },
+   "limits": {
+    "range": "string",
+    "description": "Where the technology falls short."
+   },
+   "synonyms": {
+    "range": "string",
+    "description": "Other names people use, for search."
+   },
+   "needs_other_services": {
+    "range": "string",
+    "description": "Other services the technology usually needs (preparation, analysis, storage)."
+   },
+   "alternatives": {
+    "range": "string",
+    "description": "Technologies to consider instead or alongside."
+   },
+   "typical_preparation": "string",
+   "prerequisite_techniques": {
+    "range": "string",
+    "description": "Techniques that must come before this one."
+   },
+   "max_sample_thickness_um": {
+    "range": "string",
+    "description": "Largest sample thickness, in µm, as the source states it."
+   },
+   "imaged_thickness": "string",
+   "max_starting_thickness": "string",
+   "typical_resolution": {
+    "range": "string",
+    "description": "Typical resolution, as the source states it (with its unit)."
+   },
+   "best_resolution": "string",
+   "molecular_mass_range": "string",
+   "three_d_as_written": {
+    "range": "string",
+    "description": "What the source says about 3D, word for word."
+   },
+   "typical_volume": "string",
+   "max_colours": "string",
+   "ontology_term": {
+    "range": "string",
+    "title": "Ontology term (as the portal states)",
+    "description": "The ontology term the portal gives, as scheme and value; not reviewed (for FBbi, see FBbi entry)."
+   },
+   "slug": {
+    "range": "string",
+    "description": "The technology's name-based address on the access portal today."
+   },
+   "exact_match_fbbi": {
+    "range": "uri",
+    "title": "Same as (FBbi)",
+    "slotUri": "http://www.w3.org/2004/02/skos/core#exactMatch",
+    "description": "The FBbi entry that is the same technology."
+   },
+   "broad_match_fbbi": {
+    "range": "uri",
+    "title": "Broader FBbi entry",
+    "slotUri": "http://www.w3.org/2004/02/skos/core#broadMatch",
+    "description": "FBbi entries broader than this technology."
+   },
+   "narrow_match_fbbi": {
+    "range": "uri",
+    "title": "Narrower FBbi entry",
+    "slotUri": "http://www.w3.org/2004/02/skos/core#narrowMatch",
+    "description": "FBbi entries narrower than this technology."
+   }
+  },
+  "FundingScheme": {
+   "page": {
+    "range": "uri",
+    "description": "The page that describes the scheme."
+   },
+   "covers": {
+    "range": "string",
+    "description": "What the scheme pays for, as the funding page writes it."
+   },
+   "status_as_written": {
+    "range": "string",
+    "description": "Whether the scheme is open, as the funding page writes it on the day it was read."
+   },
+   "who_as_written": {
+    "range": "string",
+    "description": "Who may apply, in the funding page's words."
+   },
+   "topic_as_written": {
+    "range": "string",
+    "description": "The research area, in the funding page's words."
+   },
+   "conditions": {
+    "range": "string",
+    "description": "Conditions the funding page states."
+   },
+   "description": {
+    "range": "string",
+    "description": "What the scheme is, in the website's words."
+   }
+  },
+  "ImageDataRepository": {
+   "page": {
+    "range": "uri",
+    "description": "The page that describes the repository."
+   },
+   "description": {
+    "range": "string",
+    "description": "What the repository holds, in the website's words."
+   }
+  },
+  "TrainingResource": {
+   "url": {
+    "range": "uri",
+    "description": "The resource's page."
+   },
+   "summary": {
+    "range": "string",
+    "description": "What the resource is about, in its page's words."
+   },
+   "start_date": "string",
+   "end_date": "string",
+   "location": "string",
+   "recording": {
+    "range": "uri",
+    "description": "A recording of the event, when there is one."
+   },
+   "kind_on_the_website": {
+    "range": "string",
+    "description": "Event, programme or material, as the website files it."
+   }
+  },
+  "WebsiteContent": {
+   "link": {
+    "range": "uri",
+    "description": "The page on the Euro-BioImaging website."
+   },
+   "created": "string",
+   "modified": "string",
+   "summary": {
+    "range": "string",
+    "description": "The page's opening text."
+   }
+  }
+ }
+}
