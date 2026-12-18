@@ -11,7 +11,7 @@ Hackathon project for the AI Hackathon on 2026-12-01: https://www.scilifelab.se/
 | Name | Affiliation | GitHub |
 |------|-------------|--------|
 | Emre Balsever | Euro-BioImaging Bio-Hub (EMBL) | ahembal |
-| Devarajan Gurusamy | Independent hackathon participant | devangsa |
+| Devarajan Gurusamy | Thermo Fisher Scientific | devangsa |
 
 ## Project description
 
